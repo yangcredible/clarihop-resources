@@ -1,0 +1,12 @@
+[
+  {
+    "curriculum_id": "S3-02",
+    "level": "Secondary 3",
+    "title": "Completing the Square & Turning Points",
+    "learning_goal": "See completing the square visually as filling a missing square corner, rewrite ax\u00b2 + bx + c as a(x - h)\u00b2 + k, and read the turning point and line of symmetry instantly.",
+    "folder_slug": "ep01",
+    "worksheet_rel": "emath/ep01/clarihop_ep01_completing_the_square_Worksheet.pdf",
+    "solutions_rel": "emath/ep01/clarihop_ep01_completing_the_square_Worked_Solutions.pdf",
+    "printwhite_rel": "emath/ep01/clarihop_ep01_completing_the_square_Worksheet_PrintWhite.pdf"
+  }
+]

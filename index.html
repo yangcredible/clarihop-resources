@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>clarihop — Free O-Level Elementary Mathematics Worksheets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAF8F5;
+      --card: #FFFFFF;
+      --rule: #E7E2D8;
+      --ink: #141D2B;
+      --muted: #475569;
+      --cobalt: #1D4ED8;
+      --cobalt-wash: #DBEAFE;
+      --orange: #B83B0B;
+      --teal: #0F766E;
+      --teal-wash: #CCFBF1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 28px;
+    }
+    header img { height: 42px; display: block; }
+    .tagline { color: var(--muted); font-size: 0.98rem; margin: 0; }
+    h1 { font-size: 1.75rem; margin: 0 0 8px; }
+    .intro { color: var(--muted); margin: 0 0 28px; max-width: 66ch; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--cobalt);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .meta { display: flex; gap: 8px; margin-bottom: 8px; }
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+    .pill.level { background: var(--rule); color: var(--ink); }
+    .pill.code { background: var(--cobalt-wash); color: var(--cobalt); }
+    .card h2 { margin: 0 0 6px; font-size: 1.25rem; }
+    .desc { margin: 0 0 16px; color: var(--muted); font-size: 0.96rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 14px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+    }
+    .btn.primary { background: var(--ink); color: #fff; }
+    .btn.teal { background: var(--teal-wash); color: var(--teal); border-color: #99F6E4; }
+    .btn.ghost { background: var(--paper); color: var(--ink); border-color: var(--rule); }
+    footer {
+      margin-top: 44px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer img { height: 22px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="assets/clarihop_lockup_horizontal.png" alt="clarihop" />
+      <p class="tagline">O-Level Elementary Mathematics · Free Practice Library</p>
+    </header>
+    <h1>Printable Worksheets &amp; Worked Solutions</h1>
+    <p class="intro">
+      Every clarihop lesson comes with a free 4-page Warm-Paper worksheet, full annotated worked solutions
+      with O-Level mark pips, and an ink-saving white copy for home printing.
+    </p>
+    
+            <article class="card">
+              <div class="meta">
+                <span class="pill level">Secondary 3</span>
+                <span class="pill code">S3-02</span>
+              </div>
+              <h2>Completing the Square & Turning Points</h2>
+              <p class="desc">See completing the square visually as filling a missing square corner, rewrite ax² + bx + c as a(x - h)² + k, and read the turning point and line of symmetry instantly.</p>
+              <div class="links">
+                <a class="btn primary" href="emath/ep01/clarihop_ep01_completing_the_square_Worksheet.pdf" target="_blank" rel="noopener">Warm-Paper Worksheet (PDF)</a>
+                <a class="btn teal" href="emath/ep01/clarihop_ep01_completing_the_square_Worked_Solutions.pdf" target="_blank" rel="noopener">Worked Solutions (PDF)</a>
+                <a class="btn ghost" href="emath/ep01/clarihop_ep01_completing_the_square_Worksheet_PrintWhite.pdf" target="_blank" rel="noopener">Ink-Saving Print PDF</a>
+              </div>
+            </article>
+            
+    <footer>
+      <img src="assets/clarihop_ch_rabbit.png" alt="clarihop rabbit" />
+      <span><strong>clarihop</strong> · Calm clarity for O-Level Maths</span>
+    </footer>
+  </div>
+</body>
+</html>
