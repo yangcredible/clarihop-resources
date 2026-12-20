@@ -123,8 +123,8 @@
     }
     .subject-pill:hover { background: var(--sage-hover); }
     .subject-pill .chev { font-size: 10px; opacity: 0.78; }
-    .subject-pill-desktop { display: none; }
-    .subject-pill-mobile { display: inline-flex; }
+    .subject-wrap-desktop { display: none; }
+    .subject-wrap-mobile { display: block; }
 
     .subject-menu {
       position: absolute;
@@ -845,8 +845,8 @@
       .site-header { padding: 24px 40px 0; }
       .rabbit-perch { height: 52px; }
       .wordmark { font-size: 26px; }
-      .subject-pill-desktop { display: inline-flex; margin-bottom: 10px; }
-      .subject-pill-mobile { display: none; }
+      .subject-wrap-desktop { display: block; margin-bottom: 10px; }
+      .subject-wrap-mobile { display: none; }
       .desktop-nav { display: flex; }
       .mobile-seg { display: none; }
 
@@ -870,8 +870,8 @@
       <a href="#topics" class="brand-home" id="brandHome" aria-label="clarihop home">
         <img class="rabbit-perch" src="assets/clarihop_rabbit_trim.png" alt="clarihop" />
       </a>
-      <div class="subject-wrap">
-        <button class="subject-pill subject-pill-desktop" type="button" data-subject-toggle aria-expanded="false">
+      <div class="subject-wrap subject-wrap-desktop">
+        <button class="subject-pill" type="button" data-subject-toggle aria-expanded="false">
           O-Level E-Math <span class="chev">▾</span>
         </button>
         <div class="subject-menu" data-subject-menu role="menu"></div>
@@ -884,8 +884,8 @@
         <button type="button" data-tab="selfcheck">Self-Check</button>
         <button type="button" data-tab="tips">Exam Tips</button>
       </nav>
-      <div class="subject-wrap">
-        <button class="subject-pill subject-pill-mobile" type="button" data-subject-toggle aria-expanded="false">
+      <div class="subject-wrap subject-wrap-mobile">
+        <button class="subject-pill" type="button" data-subject-toggle aria-expanded="false">
           E-Math <span class="chev">▾</span>
         </button>
         <div class="subject-menu" data-subject-menu role="menu"></div>
@@ -1099,7 +1099,7 @@
           return `
             <section class="live-card" aria-label="Available lesson">
               <div class="live-head">
-                <div class="live-kicker"><span class="dot"></span> ${esc(ep.id)} · ${esc(ep.unitTitle)} · Available Now</div>
+                <div class="live-kicker"><span class="dot"></span> ${esc(ep.id)} · Available Now</div>
                 <button type="button" class="tick-btn ${checked ? "checked" : ""}" data-tick-ep="${esc(ep.id)}" title="Mark understood" aria-label="Mark ${esc(ep.title)} as understood" aria-pressed="${checked}">✓</button>
               </div>
               <h2 class="live-title">${esc(ep.title)}</h2>
