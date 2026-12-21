@@ -1,14 +1,5 @@
 [
   {
-    "curriculum_id": "S3-02",
-    "level": "Secondary 3",
-    "title": "Completing the Square & Turning Points",
-    "learning_goal": "See completing the square visually as filling a missing square corner, rewrite ax\u00b2 + bx + c as a(x - h)\u00b2 + k, and read the turning point and line of symmetry instantly.",
-    "folder_slug": "ep01",
-    "worksheet_rel": "emath/ep01/worksheet.pdf",
-    "solutions_rel": "emath/ep01/solutions.pdf"
-  },
-  {
     "curriculum_id": "S3-01",
     "level": "Secondary 3",
     "title": "Quadratic Formula & Fractional Equations",
@@ -16,5 +7,14 @@
     "folder_slug": "ep02",
     "worksheet_rel": "emath/ep02/worksheet.pdf",
     "solutions_rel": "emath/ep02/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-02",
+    "level": "Secondary 3",
+    "title": "Completing the Square & Turning Points",
+    "learning_goal": "See completing the square visually as filling a missing square corner, rewrite ax\u00b2 + bx + c as a(x - h)\u00b2 + k, and read the turning point and line of symmetry instantly.",
+    "folder_slug": "ep01",
+    "worksheet_rel": "emath/ep01/worksheet.pdf",
+    "solutions_rel": "emath/ep01/solutions.pdf"
   }
 ]
