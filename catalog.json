@@ -25,5 +25,14 @@
     "folder_slug": "ep03",
     "worksheet_rel": "emath/ep03/worksheet.pdf",
     "solutions_rel": "emath/ep03/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-04",
+    "level": "Secondary 3",
+    "title": "Quadratic Word Problems (Speed, Area & Rates)",
+    "learning_goal": "Set up classic O-Level 'time saved = difference of two fractions' and area equations, show the given quadratic, solve, and reject impossible negative roots.",
+    "folder_slug": "ep04",
+    "worksheet_rel": "emath/ep04/worksheet.pdf",
+    "solutions_rel": "emath/ep04/solutions.pdf"
   }
 ]
