@@ -11,10 +11,10 @@
   {
     "curriculum_id": "S3-01",
     "level": "Secondary 3",
-    "title": "Quadratic Formula & Fractional Equations",
-    "learning_goal": "Rearrange fractional equations into ax\u00b2 + bx + c = 0 and solve cleanly with the quadratic formula to 2 decimal places.",
-    "folder_slug": "ep02",
-    "worksheet_rel": "emath/ep02/worksheet.pdf",
-    "solutions_rel": "emath/ep02/solutions.pdf"
+    "title": "Completing the Square & Turning Points",
+    "learning_goal": "See completing the square visually as filling a missing square corner, rewrite ax\u00b2 + bx + c as a(x - h)\u00b2 + k, and read the turning point and line of symmetry instantly.",
+    "folder_slug": "ep01",
+    "worksheet_rel": "emath/ep01/worksheet.pdf",
+    "solutions_rel": "emath/ep01/solutions.pdf"
   }
 ]
