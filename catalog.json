@@ -16,5 +16,14 @@
     "folder_slug": "ep02",
     "worksheet_rel": "emath/ep02/worksheet.pdf",
     "solutions_rel": "emath/ep02/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-03",
+    "level": "Secondary 3",
+    "title": "Sketching Quadratic Graphs (Roots, Turning Point & Symmetry)",
+    "learning_goal": "Sketch any U-shaped or n-shaped curve with all four exam-required labels: shape, y-intercept, x-intercepts (if any), and turning point.",
+    "folder_slug": "ep03",
+    "worksheet_rel": "emath/ep03/worksheet.pdf",
+    "solutions_rel": "emath/ep03/solutions.pdf"
   }
 ]
