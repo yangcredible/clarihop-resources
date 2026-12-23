@@ -52,5 +52,14 @@
     "folder_slug": "ep06",
     "worksheet_rel": "emath/ep06/worksheet.pdf",
     "solutions_rel": "emath/ep06/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-07",
+    "level": "Secondary 3",
+    "title": "Standard Form & Prefixes (Mega, Micro, Nano)",
+    "learning_goal": "Write very large and very small numbers as A \u00d7 10^n (1 \u2264 A < 10), convert metric prefixes (G, M, k, m, \u03bc, n), and compute without losing powers of 10.",
+    "folder_slug": "ep07",
+    "worksheet_rel": "emath/ep07/worksheet.pdf",
+    "solutions_rel": "emath/ep07/solutions.pdf"
   }
 ]
