@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="206f1904-be8c-4b79-aca2-858e29d73c0b" data-domains="clarihop.com"></script>
   <style>
     :root {
       --paper: #FAF8F5;
@@ -1031,7 +1032,7 @@
     <div class="m-footer-info">
       <span class="f-wordmark">clarihop</span>
       <span class="f-links">
-        <a href="https://youtube.com/@clarihop" target="_blank" rel="noopener">YouTube</a> ·
+        <a href="https://youtube.com/@clarihop" target="_blank" rel="noopener" data-track-yt="channel" data-source="footer">YouTube</a> ·
         <a href="https://www.tiktok.com/@clarihop" target="_blank" rel="noopener">TikTok</a> ·
         <a href="https://www.linkedin.com/company/clarihop" target="_blank" rel="noopener">LinkedIn</a><br />
         <button type="button" data-page="feedback" style="font-size:inherit;color:inherit;">Feedback</button> ·
@@ -1047,7 +1048,7 @@
       <div class="footer-desktop-inner">
         <span class="f-wordmark">clarihop</span>
         <span class="f-links">
-          <a href="https://youtube.com/@clarihop" target="_blank" rel="noopener">YouTube</a> ·
+          <a href="https://youtube.com/@clarihop" target="_blank" rel="noopener" data-track-yt="channel" data-source="footer">YouTube</a> ·
           <a href="https://www.tiktok.com/@clarihop" target="_blank" rel="noopener">TikTok</a> ·
           <a href="https://www.linkedin.com/company/clarihop" target="_blank" rel="noopener">LinkedIn</a><br />
           <button type="button" data-page="feedback" style="font-size:inherit;color:inherit;">Feedback</button> ·
@@ -1143,6 +1144,39 @@
           .replace(/"/g, "&quot;");
       }
 
+      function track(name, props) {
+        try {
+          if (window.umami && typeof window.umami.track === "function") {
+            if (props && Object.keys(props).length) window.umami.track(name, props);
+            else window.umami.track(name);
+          }
+        } catch (_) {}
+      }
+
+      let searchTrackTimer = null;
+      let lastTrackedQuery = "";
+      function scheduleSearchTrack(rawQ) {
+        clearTimeout(searchTrackTimer);
+        const q = String(rawQ || "").trim().toLowerCase().slice(0, 64);
+        if (q.length < 2 || q === lastTrackedQuery) return;
+        searchTrackTimer = setTimeout(() => {
+          const terms = q.split(/\s+/).filter(Boolean);
+          const allMatches = ALL_EPS.filter(ep => {
+            const hay = (ep.id + " " + ep.title + " " + ep.unitTitle + " " + ep.unitCue + " " + ep.levelShort).toLowerCase();
+            return terms.every(t => hay.includes(t));
+          });
+          const readyMatches = allMatches.filter(e => e.available).length;
+          const matchState = !allMatches.length ? "zero" : (readyMatches ? "has_ready" : "planned_only");
+          lastTrackedQuery = q;
+          track("site_search", {
+            query: q,
+            matches: allMatches.length,
+            ready_matches: readyMatches,
+            state: matchState,
+          });
+        }, 900);
+      }
+
       function setHash(h) {
         if (!h) return;
         const next = "#" + h.replace(/^#/, "");
@@ -1152,7 +1186,17 @@
       }
 
       function applyHash(scrollToEp) {
-        const raw = (window.location.hash || "").replace(/^#/, "").trim();
+        let raw = (window.location.hash || "").replace(/^#/, "").trim();
+        let fromQuery = false;
+        if (!raw) {
+          try {
+            const epParam = new URLSearchParams(window.location.search).get("ep");
+            if (epParam) {
+              raw = epParam.trim();
+              fromQuery = true;
+            }
+          } catch (_) {}
+        }
         if (!raw) return;
         const lower = raw.toLowerCase();
         if (lower === "feedback") {
@@ -1174,6 +1218,7 @@
           if (ep.sectionId === "tips" && ep.unitId === "CALC") ui.openTipsSec.calc = true;
           else if (ep.unitId) ui.openUnits[ep.unitId] = true;
           ui.openEps[up] = true;
+          if (fromQuery) track("deep_link", { ep: up, status: ep.available ? "ready" : "planned" });
           if (scrollToEp) {
             requestAnimationFrame(() => {
               const el = document.getElementById("ep-" + up);
@@ -1229,12 +1274,12 @@
         });
       }
 
-      function renderThumb(ep) {
+      function renderThumb(ep, source) {
         if (!ep.videoId || !ep.videoUrl) return "";
         const maxUrl = `https://i.ytimg.com/vi/${esc(ep.videoId)}/maxresdefault.jpg`;
         const hqUrl = `https://i.ytimg.com/vi/${esc(ep.videoId)}/hqdefault.jpg`;
         return `
-          <a class="yt-thumb-link" href="${esc(ep.videoUrl)}" target="_blank" rel="noopener" aria-label="Watch ${esc(ep.title)} on YouTube">
+          <a class="yt-thumb-link" href="${esc(ep.videoUrl)}" target="_blank" rel="noopener" data-track-yt="${esc(ep.id)}" data-source="${esc(source || "drawer")}" aria-label="Watch ${esc(ep.title)} on YouTube">
             <img src="${maxUrl}" alt="${esc(ep.title)}" loading="lazy" onerror="this.onerror=null;this.src='${hqUrl}';" />
             <span class="yt-play-badge"><span class="yt-play-tri"></span>Watch</span>
           </a>
@@ -1250,12 +1295,12 @@
 
         const detailInner = ep.available
           ? `<div class="ep-detail-grid">
-               ${renderThumb(ep)}
+               ${renderThumb(ep, "drawer")}
                <div class="ep-detail-actions">
                  <div class="pack-meta">Printable PDF · 50 marks</div>
                  <div class="ep-actions">
-                   <a class="btn pine" href="${esc(ep.worksheetUrl)}" target="_blank" rel="noopener">Worksheet PDF</a>
-                   <a class="btn paper" href="${esc(ep.solutionsUrl)}" target="_blank" rel="noopener">Worked Solutions</a>
+                   <a class="btn pine" href="${esc(ep.worksheetUrl)}" target="_blank" rel="noopener" data-track-pdf="worksheet" data-ep="${esc(ep.id)}" data-source="drawer">Worksheet PDF</a>
+                   <a class="btn paper" href="${esc(ep.solutionsUrl)}" target="_blank" rel="noopener" data-track-pdf="solutions" data-ep="${esc(ep.id)}" data-source="drawer">Worked Solutions</a>
                    <button type="button" class="btn done-btn ${isDone ? "is-done" : ""}" data-toggle-done="${esc(ep.id)}" aria-pressed="${isDone}">${isDone ? "✓ Done" : "Mark done"}</button>
                  </div>
                </div>
@@ -1445,7 +1490,7 @@
 
         const latestHtml = latestEp ? `
           <section class="latest-bar" aria-label="Latest available lesson">
-            ${renderThumb(latestEp)}
+            ${renderThumb(latestEp, "latest")}
             <div class="latest-body">
               <div class="latest-top">
                 <span class="live-kicker"><span class="dot"></span> Latest · ${esc(latestEp.id)}</span>
@@ -1453,8 +1498,8 @@
               </div>
               <h2 class="latest-title">${esc(latestEp.title)}</h2>
               <div class="btn-row">
-                <a class="btn pine" href="${esc(latestEp.worksheetUrl)}" target="_blank" rel="noopener">Worksheet PDF</a>
-                <a class="btn paper" href="${esc(latestEp.solutionsUrl)}" target="_blank" rel="noopener">Worked Solutions</a>
+                <a class="btn pine" href="${esc(latestEp.worksheetUrl)}" target="_blank" rel="noopener" data-track-pdf="worksheet" data-ep="${esc(latestEp.id)}" data-source="latest">Worksheet PDF</a>
+                <a class="btn paper" href="${esc(latestEp.solutionsUrl)}" target="_blank" rel="noopener" data-track-pdf="solutions" data-ep="${esc(latestEp.id)}" data-source="latest">Worked Solutions</a>
               </div>
             </div>
           </section>
@@ -1600,6 +1645,7 @@
         if (!e.target) return;
         if (e.target.id === "topicSearch") {
           ui.query = e.target.value;
+          scheduleSearchTrack(ui.query);
           const pos = e.target.selectionStart;
           render();
           const inp = document.getElementById("topicSearch");
@@ -1637,6 +1683,7 @@
             msg,
           ].filter((x, i) => x !== "" || i === 2);
           const mailto = `mailto:hello@clarihop.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+          track("feedback_action", { action: "submit", type: ui.fbType });
           window.location.href = mailto;
         }
       });
@@ -1644,11 +1691,30 @@
       document.addEventListener("click", e => {
         const isKeyboard = e.detail === 0;
 
+        const pdfLink = e.target.closest("[data-track-pdf]");
+        if (pdfLink) {
+          track("pdf_open", {
+            ep: pdfLink.dataset.ep || "",
+            kind: pdfLink.dataset.trackPdf || "",
+            source: pdfLink.dataset.source || "drawer",
+          });
+          return;
+        }
+        const ytLink = e.target.closest("[data-track-yt]");
+        if (ytLink) {
+          track("yt_open", {
+            ep: ytLink.dataset.trackYt || "",
+            source: ytLink.dataset.source || "drawer",
+          });
+          return;
+        }
+
         const copyBtn = e.target.closest("[data-copy-email]");
         if (copyBtn) {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText("hello@clarihop.com").catch(() => {});
           }
+          track("feedback_action", { action: "copy_email", type: ui.fbType });
           ui.copiedEmail = true;
           render(isKeyboard ? "[data-copy-email]" : null);
           setTimeout(() => {
@@ -1666,6 +1732,7 @@
         const pageBtn = e.target.closest("[data-page]");
         if (pageBtn) {
           state.page = pageBtn.dataset.page;
+          if (state.page === "feedback") track("feedback_action", { action: "open", type: ui.fbType });
           savePref();
           setHash(state.page === "feedback" ? "feedback" : state.section);
           render();
@@ -1699,6 +1766,7 @@
           const cid = doneBtn.dataset.toggleDone;
           if (doneMap[cid]) delete doneMap[cid];
           else doneMap[cid] = true;
+          track("ep_done", { ep: cid, done: !!doneMap[cid] });
           saveDone();
           render(isKeyboard ? `[data-toggle-done="${cid}"]` : null);
           return;
@@ -1707,6 +1775,7 @@
         if (secBtn) {
           state.page = "lessons";
           state.section = secBtn.dataset.section;
+          track("level_tab", { section: state.section });
           ui.query = "";
           savePref();
           setHash(state.section);
@@ -1731,7 +1800,14 @@
         if (epBtn) {
           const eid = epBtn.dataset.toggleEp;
           ui.openEps[eid] = !ui.openEps[eid];
-          if (ui.openEps[eid]) setHash(eid);
+          if (ui.openEps[eid]) {
+            setHash(eid);
+            const epMeta = EP_INDEX[eid];
+            const isReady = !!(epMeta && epMeta.available);
+            const lvlId = epMeta ? epMeta.sectionId : state.section;
+            track("ep_expand", { ep: eid, status: isReady ? "ready" : "planned", level: lvlId });
+            if (!isReady) track("planned_ep_click", { ep: eid, level: lvlId });
+          }
           render(isKeyboard ? `[data-toggle-ep="${eid}"]` : null);
           return;
         }
