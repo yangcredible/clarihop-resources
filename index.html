@@ -24,7 +24,7 @@
       --warn: #8B4513;
       --muted: #526068;
       --subtle: #788682;
-      --max-col: 700px;
+      --max-col: 720px;
       --max-shell: 1120px;
     }
 
@@ -56,7 +56,7 @@
       -webkit-tap-highlight-color: transparent;
     }
     a { color: inherit; text-decoration: none; }
-    button:focus-visible, a:focus-visible {
+    button:focus-visible, a:focus-visible, input:focus-visible {
       outline: 2px solid var(--pine);
       outline-offset: 2px;
       border-radius: 6px;
@@ -102,7 +102,7 @@
       line-height: 1;
     }
 
-    /* Subject switcher pill + clean sheet */
+    /* Subject switcher pill + clean grouped menu */
     .subject-wrap { position: relative; }
     .subject-wrap-desktop { display: none; }
     .subject-wrap-mobile { display: block; }
@@ -127,7 +127,7 @@
       position: absolute;
       right: 0;
       top: calc(100% + 8px);
-      width: 248px;
+      width: 256px;
       background: var(--paper);
       border: 1px solid var(--sage-border);
       border-radius: 12px;
@@ -137,12 +137,22 @@
       display: none;
     }
     .subject-menu.open { display: block; }
+    .subject-group-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      padding: 8px 10px 4px;
+      border-top: 1px solid var(--rule);
+      margin-top: 4px;
+    }
     .subject-opt {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 12px;
+      padding: 9px 10px;
       border-radius: 8px;
       text-align: left;
       font-size: 14px;
@@ -155,13 +165,14 @@
     .subject-opt.soon {
       color: var(--subtle);
       cursor: default;
+      font-size: 13.5px;
     }
     .subject-tag {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 400;
       color: var(--subtle);
     }
-    .subject-opt.active .subject-tag { color: var(--pine); }
+    .subject-opt.active .subject-tag { color: var(--pine); font-weight: 700; }
 
     .desktop-nav {
       display: none;
@@ -188,7 +199,7 @@
       width: 100%;
       max-width: var(--max-col);
       margin: 0 auto;
-      padding: 18px 20px 44px;
+      padding: 16px 20px 44px;
     }
 
     /* Mobile 2-up segmented switch */
@@ -199,7 +210,7 @@
       border: 1px solid var(--sage-border);
       padding: 4px;
       border-radius: 11px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .mobile-seg button {
       font-size: 14px;
@@ -217,26 +228,93 @@
     }
 
     .page-title {
-      display: none;
+      display: block;
       font-family: "STIX Two Text", Georgia, serif;
-      font-size: 32px;
+      font-size: 24px;
       font-weight: 500;
       letter-spacing: -0.015em;
       color: var(--ink);
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       line-height: 1.2;
     }
 
-    /* Year Rail */
+    /* Instant Cross-Year Topic Search */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--subtle);
+      pointer-events: none;
+      font-size: 15px;
+    }
+    .search-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 1px solid var(--sage-border);
+      border-radius: 10px;
+      padding: 10px 38px 10px 36px;
+      min-height: 44px;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .search-input::placeholder { color: var(--subtle); }
+    .search-input:focus {
+      border-color: var(--pine);
+      box-shadow: 0 0 0 3px rgba(30, 91, 69, 0.08);
+      outline: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear:hover { background: var(--sage-wash); color: var(--ink); }
+
+    .search-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin: -6px 2px 14px;
+    }
+
+    /* Year Rail + Ready-Only Toggle */
     .year-bar-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
       border-bottom: 1px solid var(--rule);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .year-rail {
       display: flex;
-      gap: 24px;
+      gap: 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+    .year-rail::-webkit-scrollbar { display: none; }
     .year-rail button {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       padding: 6px 0 10px;
       min-height: 42px;
       font-size: 14.5px;
@@ -251,17 +329,53 @@
       font-weight: 700;
       border-bottom-color: var(--pine);
     }
+    .yr-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--sage-wash);
+      color: var(--pine);
+      border: 1px solid var(--sage-border);
+    }
+    .filter-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--sage-wash);
+      border: 1px solid var(--sage-border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .filter-pill:hover { background: var(--sage-hover); color: var(--ink); }
+    .filter-pill.active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: var(--paper);
+    }
 
-    /* Featured Available Lesson Card */
-    .live-card {
+    /* Compact Single "Latest Lesson" Card + Progress Summary (No Duplicate Wall) */
+    .latest-bar {
       background: var(--sage-wash);
       border: 1px solid var(--sage-border);
       border-radius: 12px;
-      padding: 16px 16px 15px;
-      margin-bottom: 22px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .latest-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
     }
     .live-kicker {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 7px;
       font-size: 11.5px;
@@ -269,8 +383,13 @@
       text-transform: uppercase;
       color: var(--pine);
       font-weight: 700;
-      margin-bottom: 7px;
     }
+    .progress-pill {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .progress-pill strong { color: var(--pine); }
     .dot {
       width: 7px;
       height: 7px;
@@ -279,27 +398,28 @@
       display: inline-block;
       flex-shrink: 0;
     }
-    .live-title {
+    .latest-title {
       font-family: "STIX Two Text", Georgia, serif;
-      font-size: 22px;
-      line-height: 1.24;
+      font-size: 19px;
+      line-height: 1.26;
       font-weight: 500;
       color: var(--ink);
-      margin: 0 0 13px;
+      margin: 0 0 11px;
     }
     .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
-      padding: 10px 12px;
+      min-height: 38px;
+      padding: 8px 13px;
       border-radius: 8px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       text-align: center;
       transition: background 140ms ease, border-color 140ms ease;
@@ -316,12 +436,46 @@
     }
     .btn.paper:hover { background: #FFFFFF; border-color: var(--pine); }
     .btn.watch {
-      grid-column: span 2;
       color: var(--pine);
       border: 1px solid var(--sage-border);
-      background: rgba(250, 248, 245, 0.78);
+      background: rgba(250, 248, 245, 0.82);
     }
     .btn.watch:hover { background: var(--paper); border-color: var(--pine); }
+    .btn.done-btn {
+      color: var(--muted);
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      margin-left: auto;
+    }
+    .btn.done-btn:hover { border-color: var(--pine); color: var(--pine); }
+    .btn.done-btn.is-done {
+      background: #E2EFE8;
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+
+    /* Quiet empty-level note when browsing planned years */
+    .planned-note {
+      background: var(--sage-wash);
+      border: 1px solid var(--sage-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .planned-note button {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pine);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
 
     /* Chapter Accordion Rows */
     .chapters { display: flex; flex-direction: column; }
@@ -334,15 +488,15 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 14px;
-      padding: 15px 2px;
+      gap: 12px;
+      padding: 14px 2px;
       text-align: left;
       min-height: 54px;
     }
     .unit-left {
       display: flex;
       align-items: baseline;
-      gap: 13px;
+      gap: 12px;
       min-width: 0;
     }
     .unit-num {
@@ -369,34 +523,58 @@
       margin-top: 3px;
       line-height: 1.38;
     }
+    .unit-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .unit-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .unit-badge.live {
+      background: var(--sage-wash);
+      border: 1px solid var(--sage-border);
+      color: var(--pine);
+    }
+    .unit-badge.planned {
+      color: var(--subtle);
+      font-weight: 400;
+    }
     .unit-plus {
       color: var(--pine);
       font-size: 19px;
       line-height: 1;
       width: 18px;
       text-align: center;
-      flex-shrink: 0;
-      padding-top: 2px;
     }
 
     /* Episodes Inside Expanded Chapter */
     .ep-list {
-      padding: 2px 0 14px 34px;
+      padding: 2px 0 14px 30px;
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
+    .ep-list.flat { padding-left: 0; }
+    .ep-item { scroll-margin-top: 24px; }
     .ep-trigger {
       width: 100%;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 9px 8px;
       border-radius: 9px;
       text-align: left;
     }
-    .ep-trigger:hover { background: rgba(241, 244, 240, 0.72); }
+    .ep-trigger:hover { background: rgba(241, 244, 240, 0.78); }
+    .ep-item.expanded > .ep-trigger { background: rgba(241, 244, 240, 0.78); }
     .ep-left {
       display: flex;
       align-items: baseline;
@@ -416,6 +594,12 @@
       color: var(--ink);
       line-height: 1.35;
     }
+    .ep-sub-unit {
+      display: block;
+      font-size: 12px;
+      color: var(--subtle);
+      margin-top: 1px;
+    }
     .ep-status {
       font-size: 12px;
       color: var(--subtle);
@@ -426,11 +610,18 @@
       color: var(--pine);
       font-weight: 700;
     }
+    .ep-status.done {
+      background: #E2EFE8;
+      color: var(--pine);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
 
     /* Expandable Inline Lesson Note */
     .ep-detail {
       margin: 2px 8px 10px 8px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       background: var(--sage-wash);
       border: 1px solid var(--sage-border);
       border-radius: 10px;
@@ -449,18 +640,48 @@
       margin-bottom: 2px;
     }
     .detail-label.warn { color: var(--warn); }
+
+    /* Clickable Prerequisite Chips */
+    .prereq-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 2px;
+    }
+    .prereq-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid var(--sage-border);
+      color: var(--ink);
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .prereq-chip:hover { border-color: var(--pine); background: #FFFFFF; }
+    .prereq-chip.live { color: var(--pine); font-weight: 700; }
+    .prereq-chip.planned { color: var(--muted); }
+
+    .pack-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 10px 0 6px;
+    }
     .ep-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+      align-items: center;
+      margin-top: 6px;
     }
     .ep-actions .btn {
       min-height: 36px;
       padding: 7px 12px;
       font-size: 12.5px;
     }
-    .ep-actions .btn.watch { grid-column: auto; }
     .soon-note {
       font-size: 12.5px;
       color: var(--subtle);
@@ -468,7 +689,7 @@
     }
 
     /* ── EXAM TIPS TAB ──────────────────────────────────────────────── */
-    .tips-group { margin-bottom: 30px; }
+    .tips-group { margin-bottom: 28px; }
     .tips-h2 {
       font-family: "STIX Two Text", Georgia, serif;
       font-size: 21px;
@@ -522,8 +743,22 @@
     }
     .cmd-meaning { color: var(--muted); font-size: 14px; }
 
+    .diag-item {
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 14px;
+    }
+    .diag-item:last-child { border-bottom: none; }
+    .diag-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .diag-title { font-weight: 700; color: var(--ink); }
+    .diag-meta { font-size: 12px; color: var(--subtle); white-space: nowrap; }
+
     /* ── RESPONSIVE BAYER PINE FOOTER ───────────────────────────────── */
-    /* Smartphone (< 768px): clean rabbit-only on left of info, zero garden clutter */
     .footer-mobile {
       margin-top: auto;
       padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
@@ -560,7 +795,6 @@
     }
     .f-links a:hover { color: var(--pine); text-decoration: underline; }
 
-    /* Desktop (>= 768px): full Botanical Pine Bayer garden right, clean colophon left */
     .footer-desktop {
       display: none;
       position: relative;
@@ -605,14 +839,13 @@
       .desktop-nav { display: flex; }
       .mobile-seg { display: none; }
 
-      main { padding: 34px 24px 48px; }
-      .page-title { display: block; }
-      .live-card { padding: 20px 24px; margin-bottom: 24px; }
-      .live-title { font-size: 25px; margin-bottom: 15px; }
-      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-      .btn { padding: 10px 18px; font-size: 14px; }
-      .btn.watch { grid-column: auto; }
+      main { padding: 30px 24px 48px; }
+      .page-title { font-size: 32px; margin-bottom: 16px; }
+      .year-rail { gap: 24px; }
+      .latest-bar { padding: 16px 20px; }
+      .latest-title { font-size: 22px; }
       .unit-name { font-size: 19px; }
+      .ep-list { padding-left: 34px; }
 
       .footer-mobile { display: none; }
       .footer-desktop { display: block; }
@@ -656,7 +889,7 @@
     <div id="viewRoot"></div>
   </main>
 
-  <!-- Smartphone Footer: clean Bayer-dithered rabbit left of colophon, zero garden clutter -->
+  <!-- Smartphone Footer: clean Bayer-dithered rabbit left of colophon -->
   <footer class="footer-mobile">
     <img class="m-dither-rabbit" src="assets/clarihop_rabbit_bayer_pine.png" alt="clarihop" />
     <div class="m-footer-info">
@@ -684,26 +917,58 @@
     </div>
   </footer>
 
-  <script id="clarihop-data" type="application/json">{"subjects":[{"id":"emath","short":"E-Math","full":"O-Level Elementary Mathematics","active":true},{"id":"amath","short":"A-Math","full":"O-Level Additional Mathematics","active":false},{"id":"physics","short":"Physics","full":"O-Level Physics","active":false},{"id":"chemistry","short":"Chemistry","full":"O-Level Chemistry","active":false},{"id":"biology","short":"Biology","full":"O-Level Biology","active":false}],"levels":[{"id":"sec1","name":"Secondary 1","short":"Sec 1","units":[{"id":"S1-U1","num":"01","title":"Primes, Factors & Roots","cue":"2² × 3 × 5 · HCF, LCM & finding the smallest k","episodes":[{"id":"S1-01","title":"Prime Factors & Index Notation","goal":"Break any whole number into prime factors using ladder division and write it neatly in index form.","watchOut":"Treating 1 as a prime number, or stopping before every factor is prime.","checkIt":"","unitTitle":"Primes, Factors & Roots","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-02","title":"HCF & LCM Made Fast with Prime Factors","goal":"Find HCF (lowest shared powers) and LCM (highest powers of every prime) and solve classic O-Level bell/packing word problems.","watchOut":"Mixing up HCF and LCM powers—picking the highest power for HCF or dropping unshared primes in LCM.","checkIt":"","unitTitle":"Primes, Factors & Roots","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-03","title":"Perfect Squares, Cubes & Finding the Smallest k","goal":"Use even powers (for squares) and multiples of 3 (for cubes) to find square/cube roots and the smallest integer k that makes nk a perfect square or cube.","watchOut":"Forgetting to multiply out all missing prime factors when giving the final value of k.","checkIt":"","unitTitle":"Primes, Factors & Roots","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S1-U2","num":"02","title":"Real Numbers, Rounding & Estimation","cue":"(−3)² vs −3² · rounding to 3 s.f. & quick estimation","episodes":[{"id":"S1-04","title":"Negative Numbers & Order of Operations","goal":"Handle negative signs reliably in addition, subtraction, multiplication, division, and brackets without calculator slip-ups.","watchOut":"Confusing (-3)^2 = 9 with -3^2 = -9 on paper and on the calculator.","checkIt":"","unitTitle":"Real Numbers, Rounding & Estimation","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-05","title":"Significant Figures, Decimal Places & Quick Estimation","goal":"Round accurately to 3 significant figures (the O-Level default) and 1 decimal place for angles, and estimate answers to 1 s.f.","watchOut":"Counting leading zeros in 0.00425 as significant figures, or rounding intermediate working too early.","checkIt":"","unitTitle":"Real Numbers, Rounding & Estimation","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S1-U3","num":"03","title":"Basic Algebra & Linear Equations","cue":"4(2x − 3) = 5 · brackets, factorising & solving for x","episodes":[{"id":"S1-06","title":"Writing Algebraic Expressions & Clean Substitution","goal":"Translate everyday wording into algebra, combine like terms, and substitute negative values safely using brackets.","watchOut":"Combining unlike terms like 3x + 2y into 5xy, or dropping brackets when substituting negative numbers.","checkIt":"","unitTitle":"Basic Algebra & Linear Equations","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-07","title":"Expanding Brackets & Watching Negative Signs","goal":"Expand expressions like 4(2x - 3) - 3(x - 5) cleanly and collect like terms without sign slips.","watchOut":"Forgetting to multiply the second term inside the bracket by the minus sign outside: -3(x - 5) is -3x + 15, not -3x - 15.","checkIt":"","unitTitle":"Basic Algebra & Linear Equations","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-08","title":"Factorising by Pulling Out Common Factors","goal":"Spot the largest shared number and letter across terms and factorise completely (always checking by mentally expanding back).","watchOut":"Stopping halfway—pulling out 2 instead of 6, or leaving 0 instead of 1 when a whole term is factored out.","checkIt":"","unitTitle":"Basic Algebra & Linear Equations","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-09","title":"Solving Linear Equations (Brackets & Fractions)","goal":"Solve linear equations step by step, including clearing denominators cleanly by multiplying through by the LCM.","watchOut":"Multiplying only the fraction by the denominator and forgetting to multiply standalone whole numbers on the other side.","checkIt":"","unitTitle":"Basic Algebra & Linear Equations","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-10","title":"Turning Word Problems into Linear Equations","goal":"Define one clear unknown x, translate age/cost/number sentences into an equation, solve, and check against the question.","watchOut":"Stopping at x when the question asked for the total cost or the older sibling's age.","checkIt":"","unitTitle":"Basic Algebra & Linear Equations","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S1-U4","num":"04","title":"Ratio, Rate & Speed","cue":"a : b : c · km/h ↔ m/s & distance-time graphs","episodes":[{"id":"S1-11","title":"Simplifying Ratios & Linking Three-Part Ratios","goal":"Simplify ratios with fractions, decimals, and mixed units, and merge a:b and b:c into a:b:c using the LCM of the shared middle term.","watchOut":"Comparing quantities in different units (like 45 cm to 1.2 m) without converting to the same unit first.","checkIt":"","unitTitle":"Ratio, Rate & Speed","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-12","title":"Rate, Best-Buy Comparisons & Unit Conversions","goal":"Calculate unit rates, compare value-for-money offers, and work out multi-stage rates cleanly.","watchOut":"Dividing upside down—always keep the 'per' unit on the bottom.","checkIt":"","unitTitle":"Ratio, Rate & Speed","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-13","title":"Average Speed & Fast km/h ↔ m/s Conversions","goal":"Compute true average speed using Total Distance ÷ Total Time and switch between km/h and m/s effortlessly.","watchOut":"Averaging two speeds directly (like (60 + 40)/2) instead of dividing total distance by total time.","checkIt":"","unitTitle":"Ratio, Rate & Speed","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-14","title":"Reading & Sketching Distance-Time Graphs","goal":"Read flat stops, return journeys, and speed from the gradient of a distance-time graph.","watchOut":"Reading the y-value instead of calculating rise ÷ run when asked for speed, or forgetting to convert minutes to hours.","checkIt":"","unitTitle":"Ratio, Rate & Speed","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S1-U5","num":"05","title":"Percentages & Everyday Money","cue":"× 1.09 · GST, discounts & finding original prices","episodes":[{"id":"S1-15","title":"Percentage Increase, Decrease & Above 100%","goal":"Use multipliers (e.g. ×1.15, ×0.82) for fast percentage changes and always divide change by the original amount.","watchOut":"Dividing the change by the new value instead of the original value.","checkIt":"","unitTitle":"Percentages & Everyday Money","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-16","title":"Reverse Percentages (Finding the Original Price)","goal":"Work backwards from a discounted or GST-inclusive price to find 100% cleanly using the unitary method.","watchOut":"Adding 20% back onto a 20%-off sale price instead of setting the sale price equal to 80%.","checkIt":"","unitTitle":"Percentages & Everyday Money","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-17","title":"Discount, GST, Profit & Loss (Singapore Contexts)","goal":"Calculate Singapore café/retail bills with service charge + GST, stacked discounts, and percentage profit or loss on cost price.","watchOut":"Adding a 10% discount and a 20% discount into a 30% discount instead of applying them one after the other.","checkIt":"","unitTitle":"Percentages & Everyday Money","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S1-U6","num":"06","title":"Number Patterns","cue":"Tₙ = 3n + 2 · spotting patterns & the nth term","episodes":[{"id":"S1-18","title":"Number Patterns & Finding the nth Term","goal":"Spot constant-difference rules, square-number rules, and visual tile patterns to write the general nth term and check whether a number belongs in the sequence.","watchOut":"Getting the starting offset wrong—always test your nth-term formula with n = 1, 2, and 3.","checkIt":"","unitTitle":"Number Patterns","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S1-U7","num":"07","title":"Angles, Triangles & Polygons","cue":"Z, F & C angles · (n − 2) × 180° & 360° ÷ n","episodes":[{"id":"S1-19","title":"Angle Rules & Parallel Lines (Z, F and C Angles)","goal":"Find unknown angles using straight-line, point, vertically opposite, corresponding, alternate, and interior angle rules—and draw helper parallel lines when needed.","watchOut":"Assuming two lines are parallel just because they look parallel—only use parallel rules when arrow markings or the question say so.","checkIt":"","unitTitle":"Angles, Triangles & Polygons","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-20","title":"Triangles & Special Quadrilaterals","goal":"Use exterior angle of a triangle, isosceles triangle base angles, and properties of parallelograms, rhombuses, kites, and trapeziums.","watchOut":"Forgetting that a rhombus has perpendicular diagonals that bisect angles, whereas a general parallelogram does not.","checkIt":"","unitTitle":"Angles, Triangles & Polygons","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-21","title":"Interior & Exterior Angles of Polygons","goal":"Use (n - 2) × 180° for interior sums and 360° ÷ n for regular exterior angles—the fastest shortcut to find the number of sides.","watchOut":"Forgetting that interior + exterior = 180° at each corner, or using 360° ÷ n on an irregular polygon.","checkIt":"","unitTitle":"Angles, Triangles & Polygons","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S1-U8","num":"08","title":"Mensuration Basics & Data Charts","cue":"πr²h · area, prisms, cylinders & pie charts","episodes":[{"id":"S1-22","title":"Area & Perimeter of Parallelograms, Trapeziums & Composite Shapes","goal":"Calculate areas using perpendicular height (never slant side) and split or subtract composite shapes cleanly.","watchOut":"Using the slanted edge instead of the perpendicular height in a parallelogram or trapezium.","checkIt":"","unitTitle":"Mensuration Basics & Data Charts","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-23","title":"Prisms & Cylinders: Volume and Total Surface Area","goal":"Use Cross-Section Area × Length for any prism or cylinder, and unfold nets so no face is missed in total surface area.","watchOut":"Including the top circle on an open cylinder, or using diameter instead of radius in πr².","checkIt":"","unitTitle":"Mensuration Basics & Data Charts","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-24","title":"Pie Charts, Bar Graphs & Spotting Misleading Graphs","goal":"Calculate pie-chart angles and explain in one crisp sentence why a truncated y-axis or scaled 3D icon misleads readers.","watchOut":"Saying 'the graph is wrong' without naming the exact feature (e.g. vertical axis does not start from 0, making the bar look twice as tall).","checkIt":"","unitTitle":"Mensuration Basics & Data Charts","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]}]},{"id":"sec2","name":"Secondary 2","short":"Sec 2","units":[{"id":"S2-U1","num":"01","title":"Linear Graphs & Simultaneous Equations","cue":"y = mx + c · finding x and y from two equations","episodes":[{"id":"S2-01","title":"Straight-Line Graphs: Gradient & y = mx + c","goal":"Understand gradient as rise over run, read m and c directly from y = mx + c, and sketch positive, negative, horizontal, and vertical lines.","watchOut":"Swapping horizontal (y = k) and vertical (x = k) lines, or mixing up run ÷ rise.","checkIt":"","unitTitle":"Linear Graphs & Simultaneous Equations","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-02","title":"Simultaneous Equations: Elimination Method","goal":"Match the number in front of x or y, decide whether to add or subtract (Same Sign Subtract, Different Sign Add), and solve for both unknowns.","watchOut":"Forgetting to multiply every term (including the right-hand side) when scaling an equation.","checkIt":"","unitTitle":"Linear Graphs & Simultaneous Equations","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-03","title":"Simultaneous Equations: Substitution, Graphs & Word Problems","goal":"Use substitution when one letter is already alone, interpret the intersection point on a graph, and set up two equations from word problems.","watchOut":"Substituting an equation back into itself and getting 0 = 0, or forgetting to state both x and y at the end.","checkIt":"","unitTitle":"Linear Graphs & Simultaneous Equations","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S2-U2","num":"02","title":"Quadratic Expansion, Factorisation & Solving","cue":"(a ± b)², a² − b² · cross method & solving = 0","episodes":[{"id":"S2-04","title":"Expanding Double Brackets & the 3 Special Identities","goal":"Expand (ax + b)(cx + d) cleanly and apply (a + b)², (a - b)², and (a + b)(a - b) = a² - b² both algebraically and for mental-number tricks.","watchOut":"Writing (x + 3)² = x² + 9 and dropping the middle 2ab term.","checkIt":"","unitTitle":"Quadratic Expansion, Factorisation & Solving","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-05","title":"Factorising Quadratics with the Cross Method","goal":"Factorise x² + bx + c and ax² + bx + c reliably using the cross method, always checking for a common factor first.","watchOut":"Skipping a common factor at the start (e.g. 2x² + 10x + 12) or misplacing negative signs on the cross arms.","checkIt":"","unitTitle":"Quadratic Expansion, Factorisation & Solving","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-06","title":"Factorising by Grouping & Difference of Two Squares","goal":"Factorise 4-term expressions by pairing and spot hidden a² - b² patterns like 18x² - 50y² or (x + 1)² - 9.","watchOut":"Forgetting to factor out a common number first (2(9x² - 25y²)) or mishandling minus signs when grouping the last two terms.","checkIt":"","unitTitle":"Quadratic Expansion, Factorisation & Solving","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-07","title":"Solving Quadratic Equations by Factorisation","goal":"Move all terms to one side (= 0), factorise completely, and use the zero-product rule to find both roots.","watchOut":"Dividing both sides by x in x² = 5x and accidentally losing the solution x = 0.","checkIt":"","unitTitle":"Quadratic Expansion, Factorisation & Solving","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S2-U3","num":"03","title":"Algebraic Fractions & Formulae","cue":"1/(x − 2) − 3/(x + 1) · making a letter the subject","episodes":[{"id":"S2-08","title":"Simplifying, Multiplying & Dividing Algebraic Fractions","goal":"Factorise top and bottom before cancelling whole factors, and flip the second fraction when dividing.","watchOut":"Cancelling parts of an addition—crossing out x in (x + 3)/x is illegal; only cancel whole multiplied factors!","checkIt":"","unitTitle":"Algebraic Fractions & Formulae","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-09","title":"Adding & Subtracting Algebraic Fractions","goal":"Combine fractions with linear or quadratic denominators using a single common denominator, including recognising (b - a) = -(a - b).","watchOut":"Forgetting brackets around the second numerator after a minus sign—causing sign errors on the last term.","checkIt":"","unitTitle":"Algebraic Fractions & Formulae","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-10","title":"Changing the Subject of a Formula","goal":"Rearrange formulae with roots, squares, fractions, and cases where the target letter appears twice (group & factorise).","watchOut":"Forgetting the ± when taking a square root, or leaving the target letter on both sides of the equals sign.","checkIt":"","unitTitle":"Algebraic Fractions & Formulae","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-11","title":"Solving Fractional Equations Cleanly","goal":"Cross-multiply or multiply through by the common denominator to turn fractional equations into linear or quadratic equations.","watchOut":"Cross-multiplying before combining two fractions on the same side into a single fraction.","checkIt":"","unitTitle":"Algebraic Fractions & Formulae","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S2-U4","num":"04","title":"Direct & Inverse Proportion and Map Scales","cue":"y = kx, y = k/x² · map scales (length vs area)","episodes":[{"id":"S2-12","title":"Direct Proportion (y = kx, kx² and More)","goal":"Write the equation with constant k, solve for k using the given pair, and compute percentage changes when x doubles or halves.","watchOut":"Forgetting to square or cube the scale factor when y is proportional to x² or x³.","checkIt":"","unitTitle":"Direct & Inverse Proportion and Map Scales","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-13","title":"Inverse Proportion (Workers, Days & y = k/x²)","goal":"Model inverse relationships like y = k/x and y = k/√x, sketch their curved graphs, and solve classic worker-days problems.","watchOut":"Assuming more workers means more days, or forgetting that doubling x makes y four times smaller when y = k/x².","checkIt":"","unitTitle":"Direct & Inverse Proportion and Map Scales","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-14","title":"Map Scales: Distance Ratio vs Area Ratio","goal":"Convert 1 : n scales into 1 cm : ___ km for length, then square both sides (1 cm² : ___ km²) for area questions.","watchOut":"Using the linear scale directly for area, or forgetting that 1 km = 100,000 cm (five zeros!).","checkIt":"","unitTitle":"Direct & Inverse Proportion and Map Scales","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S2-U5","num":"05","title":"Linear Inequalities","cue":"a < bx + c ≤ d · flipping the sign & number lines","episodes":[{"id":"S2-15","title":"Linear Inequalities & the Sign-Flip Rule","goal":"Solve linear inequalities, flip the sign whenever multiplying or dividing by a negative number, and draw open vs shaded circles on a number line.","watchOut":"Forgetting to flip < to > when dividing by a negative number, or shading the circle for strict < / >.","checkIt":"","unitTitle":"Linear Inequalities","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-16","title":"Compound Inequalities & Largest/Smallest Integer Questions","goal":"Split a < bx + c ≤ d into two linked inequalities, combine their overlap on a number line, and pick the exact integer or prime solutions.","watchOut":"Picking 4 as the largest integer when x < 4 (it must be 3!), or picking a non-prime when the question asks for a prime number.","checkIt":"","unitTitle":"Linear Inequalities","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S2-U6","num":"06","title":"Congruence, Similarity & Constructions","cue":"SSS, SAS, AA · matching sides & compass arcs","episodes":[{"id":"S2-17","title":"Congruent Triangles: SSS, SAS, ASA, AAS & RHS","goal":"Write crisp 3-line congruence proofs with matched vertex order and know why SSA and AAA do NOT prove congruence.","watchOut":"Writing the triangle vertices in the wrong order or using SAS when the angle is not tucked between the two sides.","checkIt":"","unitTitle":"Congruence, Similarity & Constructions","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-18","title":"Similar Triangles & Matching Corresponding Sides","goal":"Prove similarity (AA, SAS, SSS), redraw overlapping triangles side by side, and match ratios cleanly to find missing lengths.","watchOut":"In nested triangles, using only the bottom slice instead of the full side length of the bigger triangle.","checkIt":"","unitTitle":"Congruence, Similarity & Constructions","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-19","title":"Bisectors & Clean Compass Constructions","goal":"Construct triangles, perpendicular bisectors (points equidistant from 2 points), and angle bisectors (points equidistant from 2 lines) with visible arcs.","watchOut":"Erasing construction arcs (examiners award marks for visible compass arcs!) or confusing the two bisector types.","checkIt":"","unitTitle":"Congruence, Similarity & Constructions","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S2-U7","num":"07","title":"Pythagoras, Right-Angled Trig & 3D Solids","cue":"a² + b² = c², SOH CAH TOA · cones & spheres","episodes":[{"id":"S2-20","title":"Pythagoras' Theorem & Proving a Right Angle","goal":"Find the hypotenuse (add squares) or a shorter side (subtract squares), and use the converse to prove a triangle is right-angled.","watchOut":"Adding squares when finding a shorter side, or assuming the longest side isn't opposite the 90° angle.","checkIt":"","unitTitle":"Pythagoras, Right-Angled Trig & 3D Solids","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-21","title":"Right-Angled Trigonometry (SOH CAH TOA)","goal":"Label Opposite, Adjacent, and Hypotenuse relative to the given angle, pick sin/cos/tan, and find unknown sides and angles (1 d.p.).","watchOut":"Leaving the calculator in Radian mode instead of Degree mode, or swapping Opposite and Adjacent.","checkIt":"","unitTitle":"Pythagoras, Right-Angled Trig & 3D Solids","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-22","title":"Pyramids, Cones & Spheres (Volume & Surface Area)","goal":"Apply volume and curved surface area formulae for pyramids, cones, spheres, and hemispheres, and solve composite-solid & melting-recasting questions.","watchOut":"Using perpendicular height h instead of slant height l in πrl, or forgetting the flat circular base of a solid hemisphere (3πr², not 2πr²).","checkIt":"","unitTitle":"Pythagoras, Right-Angled Trig & 3D Solids","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S2-U8","num":"08","title":"Core Statistics & Single-Event Probability","cue":"mean, median, mode · stem-and-leaf & P(event)","episodes":[{"id":"S2-23","title":"Mean, Median, Mode & Stem-and-Leaf / Histograms","goal":"Read dot diagrams, back-to-back stem-and-leaf diagrams, and histograms, and compute mean (using midpoints for grouped data), median, and mode.","watchOut":"Forgetting to order the data before finding the median, or dividing by the number of rows instead of the total frequency.","checkIt":"","unitTitle":"Core Statistics & Single-Event Probability","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-24","title":"Probability of Single Events & Complementary Events","goal":"Calculate P(event) as a simplified fraction between 0 and 1, and use P(not A) = 1 - P(A) to save time.","watchOut":"Giving a probability greater than 1 or writing a ratio like 3:5 instead of the fraction 3/8.","checkIt":"","unitTitle":"Core Statistics & Single-Event Probability","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]}]},{"id":"sec3","name":"Secondary 3","short":"Sec 3","units":[{"id":"S3-U1","num":"01","title":"Quadratic Equations & Functions","cue":"ax² + bx + c, a(x − h)² + k · turning points & U-curves","episodes":[{"id":"S3-01","title":"Completing the Square & Turning Points","goal":"See completing the square visually as filling a missing square corner, rewrite ax² + bx + c as a(x - h)² + k, and read the turning point and line of symmetry instantly.","watchOut":"Flipping the x-sign of the turning point, or forgetting to multiply the subtracted square by a before taking it outside.","checkIt":"Sub x = 1 into both original and completed-square forms (both must match), or store roots into calculator memory STO -> A and verify LHS = 0.","unitTitle":"Quadratic Equations & Functions","available":true,"worksheetUrl":"emath/ep01/worksheet.pdf","solutionsUrl":"emath/ep01/solutions.pdf","videoUrl":"https://youtu.be/nRU4Vb3n0RQ"},{"id":"S3-02","title":"Quadratic Formula & Fractional Equations","goal":"Rearrange fractional equations into ax² + bx + c = 0 and solve cleanly with the quadratic formula to 2 decimal places.","watchOut":"Dropping brackets around a negative b in b² - 4ac, or forgetting to divide the entire numerator by 2a.","checkIt":"","unitTitle":"Quadratic Equations & Functions","available":true,"worksheetUrl":"emath/ep02/worksheet.pdf","solutionsUrl":"emath/ep02/solutions.pdf","videoUrl":"https://youtu.be/SGMzSuclvPE"},{"id":"S3-03","title":"Sketching Quadratic Graphs (Roots, Turning Point & Symmetry)","goal":"Sketch any U-shaped or n-shaped curve with all four exam-required labels: shape, y-intercept, x-intercepts (if any), and turning point.","watchOut":"Drawing a sharp V-corner at the turning point, or forgetting to label the y-intercept when x = 0.","checkIt":"","unitTitle":"Quadratic Equations & Functions","available":true,"worksheetUrl":"emath/ep03/worksheet.pdf","solutionsUrl":"emath/ep03/solutions.pdf","videoUrl":"https://youtu.be/nLKZBUr73Gk"},{"id":"S3-04","title":"Quadratic Word Problems (Speed, Area & Rates)","goal":"Set up classic O-Level 'time saved = difference of two fractions' and area equations, show the given quadratic, solve, and reject impossible negative roots.","watchOut":"Subtracting the fractions in the wrong order (always: slower/larger time minus faster/smaller time) or forgetting to write 'rejected since x > 0'.","checkIt":"","unitTitle":"Quadratic Equations & Functions","available":true,"worksheetUrl":"emath/ep04/worksheet.pdf","solutionsUrl":"emath/ep04/solutions.pdf","videoUrl":"https://youtu.be/AoRfuPu6hXo"}]},{"id":"S3-U2","num":"02","title":"Indices & Standard Form","cue":"x⁻², a^(m/n), 3.2 × 10⁵ · power rules & prefixes","episodes":[{"id":"S3-05","title":"Laws of Indices: Positive, Zero & Negative Powers","goal":"Simplify expressions using all index laws cleanly and turn negative powers into positive fractions (always giving answers in positive index form).","watchOut":"Thinking 2x⁰ = 1 (it is 2 × 1 = 2!) or turning 3x⁻² into 1/(3x²) instead of 3/x².","checkIt":"","unitTitle":"Indices & Standard Form","available":true,"worksheetUrl":"emath/ep05/worksheet.pdf","solutionsUrl":"emath/ep05/solutions.pdf","videoUrl":"https://youtu.be/UGe9_XcOJBc"},{"id":"S3-06","title":"Fractional Indices & Solving Index Equations","goal":"Read a^(m/n) as 'n-th root, then power m', and solve index equations by converting both sides to the same prime base.","watchOut":"Forgetting to raise the number in front of x to the power as well: (8x⁶)^(1/3) = 2x², not 8x².","checkIt":"","unitTitle":"Indices & Standard Form","available":true,"worksheetUrl":"emath/ep06/worksheet.pdf","solutionsUrl":"emath/ep06/solutions.pdf","videoUrl":"https://youtu.be/6hSDc1Nenns"},{"id":"S3-07","title":"Standard Form & Prefixes (Mega, Micro, Nano)","goal":"Write very large and very small numbers as A × 10^n (1 ≤ A < 10), convert metric prefixes (G, M, k, m, μ, n), and compute without losing powers of 10.","watchOut":"Leaving 32.5 × 10⁴ as the final answer instead of shifting it to 3.25 × 10⁵.","checkIt":"","unitTitle":"Indices & Standard Form","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S3-U3","num":"03","title":"Practical Financial Math","cue":"P(1 + r/100)ⁿ · interest, hire purchase & tax","episodes":[{"id":"S3-08","title":"Simple vs Compound Interest (Yearly & Monthly)","goal":"Apply I = PRT/100 and A = P(1 + r/100)^n, adjusting both rate and number of periods when interest compounds half-yearly or monthly.","watchOut":"Giving the total amount A when the question asked only for the compound interest earned (I = A - P).","checkIt":"","unitTitle":"Practical Financial Math","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-09","title":"Hire Purchase, Income Tax & Money Exchange","goal":"Work out hire-purchase deposits + instalments, progressive Singapore income tax tiers, and two-way currency exchange problems.","watchOut":"Charging hire-purchase interest on the full price instead of the remaining balance after subtracting the deposit.","checkIt":"","unitTitle":"Practical Financial Math","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S3-U4","num":"04","title":"Coordinate Geometry","cue":"(y₂ − y₁)/(x₂ − x₁) · length, parallel lines & areas","episodes":[{"id":"S3-10","title":"Coordinate Geometry: Length, Gradient & y = mx + c","goal":"Find the distance between two points, the gradient between them, and the exact equation of a straight line passing through two points.","watchOut":"Mixing up the order of points between top and bottom of (y₂ - y₁)/(x₂ - x₁), or subtracting negative coordinates wrongly.","checkIt":"","unitTitle":"Coordinate Geometry","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-11","title":"Parallel Lines, Intercepts & Triangle Areas on Graphs","goal":"Use equal gradients for parallel lines, find x- and y-intercepts cleanly, and calculate areas of triangles and trapeziums on coordinate axes.","watchOut":"Forgetting to rearrange 2x + 3y = 6 into y = mx + c before reading the gradient (m is -2/3, not 2!).","checkIt":"","unitTitle":"Coordinate Geometry","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S3-U5","num":"05","title":"Graphs of Functions & Graphical Solutions","cue":"x³, 1/x, 2ˣ · drawing tangents & curve = line","episodes":[{"id":"S3-12","title":"Recognising Cubic, Reciprocal & Exponential Graphs","goal":"Match graph shapes instantly for y = ax³, y = a/x, y = a/x², and y = ka^x, and plot smooth curves accurately on graph paper.","watchOut":"Connecting plotted points with a ruler instead of a single smooth freehand curve, or crossing the asymptote at x = 0.","checkIt":"","unitTitle":"Graphs of Functions & Graphical Solutions","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-13","title":"Drawing Tangents & Adding a Straight Line to Solve Equations","goal":"Draw a clean tangent to estimate gradient at a point, and rearrange an equation into Curve = Line to read off solutions from the intersection.","watchOut":"Choosing two points too close together on the tangent line (always span a wide right-angled triangle for accurate rise ÷ run).","checkIt":"","unitTitle":"Graphs of Functions & Graphical Solutions","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S3-U6","num":"06","title":"Further Trigonometry, Bearings & 3D Problems","cue":"½ab sin C, Sine & Cosine Rule · bearings & 3D shapes","episodes":[{"id":"S3-14","title":"Obtuse Angles & Area of Any Triangle (½ab sin C)","goal":"Use sin(180° - θ) = sin θ and cos(180° - θ) = -cos θ without a calculator, and find areas with ½ab sin C (included angle!).","watchOut":"Forgetting the minus sign on cos(obtuse angle), or picking an angle that is not tucked between sides a and b.","checkIt":"","unitTitle":"Further Trigonometry, Bearings & 3D Problems","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-15","title":"The Sine Rule (Pairs Across a Triangle)","goal":"Spot an opposite angle-side pair, put the unknown on top, and check whether an obtuse angle (180° - θ) is needed.","watchOut":"Stopping at the acute calculator angle when the diagram or question clearly specifies an obtuse angle.","checkIt":"","unitTitle":"Further Trigonometry, Bearings & 3D Problems","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-16","title":"The Cosine Rule (Two Sides & Included Angle, or All Three Sides)","goal":"Use a² = b² + c² - 2bc cos A to find a side or rearrange cleanly to find an angle—and know instantly when to pick Sine vs Cosine Rule.","watchOut":"Subtracting 2bc before multiplying by cos A, or forgetting to take the square root at the end.","checkIt":"","unitTitle":"Further Trigonometry, Bearings & 3D Problems","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-17","title":"Bearings, Angles of Elevation & Depression","goal":"Measure bearings clockwise from North as 3-digit angles (045°), find reverse bearings using parallel North lines, and draw horizontal lines for elevation/depression.","watchOut":"Measuring from the wrong point ('bearing of A from B' starts at B's North line!) or measuring elevation from the vertical wall instead of the horizontal.","checkIt":"","unitTitle":"Further Trigonometry, Bearings & 3D Problems","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-18","title":"3D Trigonometry & Shortest Distance Problems","goal":"Pull out clean 2D flat triangles from 3D boxes, pyramids, and flagpoles, and find the greatest angle of elevation using the shortest perpendicular distance.","watchOut":"Assuming an angle looks 90° in a 3D sketch without checking whether the line is truly perpendicular to the base plane.","checkIt":"","unitTitle":"Further Trigonometry, Bearings & 3D Problems","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S3-U7","num":"07","title":"Arcs, Sectors & Radian Measure","cue":"s = rθ, ½r²θ · radians & shaded segment areas","episodes":[{"id":"S3-19","title":"Arc Length & Sector Area (Degrees)","goal":"Treat arc length and sector area as simple fractions (θ/360°) of a full circle, and remember to add two radii for the perimeter of a sector.","watchOut":"Giving only the curved arc length when the question asks for the perimeter of the sector (perimeter = arc + 2r!).","checkIt":"","unitTitle":"Arcs, Sectors & Radian Measure","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-20","title":"Radians: Converting, s = rθ, Sector & Shaded Segments","goal":"Convert smoothly between degrees and radians (π rad = 180°), apply s = rθ and A = ½r²θ, and find shaded segment areas (Sector − Triangle).","watchOut":"Forgetting to switch the calculator to Radian mode when evaluating ½r² sin θ inside a segment-area question!","checkIt":"","unitTitle":"Arcs, Sectors & Radian Measure","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S3-U8","num":"08","title":"Similar Areas/Volumes & Properties of Circles","cue":"(l₁/l₂)², (l₁/l₂)³ · chords, tangents & circle angles","episodes":[{"id":"S3-21","title":"Area & Volume Ratios of Similar Figures & Solids","goal":"Move smoothly between length ratio (l₁/l₂), area ratio (l₁/l₂)², and volume/mass ratio (l₁/l₂)³, plus non-similar triangles sharing the same height.","watchOut":"Applying (l₁/l₂)² to two triangles that share the same height but are NOT similar (their area ratio is just base₁/base₂!).","checkIt":"","unitTitle":"Similar Areas/Volumes & Properties of Circles","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-22","title":"Circle Properties Part 1: Chords & Tangents","goal":"Use perpendicular bisector of a chord, equal chords equidistant from centre, tangent ⊥ radius, and equal tangents from an external point.","watchOut":"Forgetting that all radii in a circle are equal—spotting hidden isosceles triangles unlocks half of all circle questions.","checkIt":"","unitTitle":"Similar Areas/Volumes & Properties of Circles","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-23","title":"Circle Properties Part 2: Semicircle, Centre & Same Segment","goal":"Spot angle in a semicircle (90°), angle at centre = 2 × angle at circumference, and angles in the same segment—writing exact SEAB reason wording.","watchOut":"Applying 'angle at centre = 2 × angle at circumference' to angles standing on different arcs, or forgetting the reflex centre angle case.","checkIt":"","unitTitle":"Similar Areas/Volumes & Properties of Circles","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-24","title":"Circle Properties Part 3: Cyclic Quadrilaterals & Exam Proofs","goal":"Apply opposite angles of a cyclic quadrilateral (sum = 180°) and chain 2–3 circle properties cleanly in multi-part O-Level exam proofs.","watchOut":"Treating a quadrilateral with one corner at the circle centre O as a cyclic quadrilateral—all FOUR corners must sit on the circumference!","checkIt":"","unitTitle":"Similar Areas/Volumes & Properties of Circles","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]}]},{"id":"sec4","name":"Secondary 4","short":"Sec 4","units":[{"id":"S4-U1","num":"01","title":"Set Language & Venn Diagrams","cue":"∈, ∅, A′, A ∩ B · shading Venn regions & overlaps","episodes":[{"id":"S4-01","title":"Set Notation Made Simple (∈, ∅, ε, A' and ⊂)","goal":"Read and list sets from set-builder notation, distinguish element (∈) from subset (⊂), and find complements A' and n(A).","watchOut":"Writing {∅} instead of ∅ for the empty set, or forgetting to stay inside the given universal set ε.","checkIt":"","unitTitle":"Set Language & Venn Diagrams","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-02","title":"Venn Diagrams: Shading Regions & Solving Word Problems","goal":"Use the numbered-region trick to shade A' ∩ B or (A ∪ B)' with 100% accuracy, and solve max/min overlap word problems.","watchOut":"Double-counting the overlap n(A ∩ B) when filling in a Venn diagram—always fill the middle intersection first.","checkIt":"","unitTitle":"Set Language & Venn Diagrams","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S4-U2","num":"02","title":"Matrices","cue":"Row × Column · adding, multiplying & entry meanings","episodes":[{"id":"S4-03","title":"Matrices Part 1: Order, Adding, Subtracting & Scalars","goal":"State matrix order as Rows × Columns, add/subtract matching positions, and multiply every entry by a scalar.","watchOut":"Writing Columns × Rows instead of Rows × Columns (remember: R before C, like RC car).","checkIt":"","unitTitle":"Matrices","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-04","title":"Matrices Part 2: Multiplying & Explaining What Each Entry Means","goal":"Check compatibility (m×n)(n×p) → (m×p), multiply Row by Column cleanly, and write exact one-sentence real-world interpretations of product matrices.","watchOut":"Assuming AB = BA (matrix multiplication order matters!) or writing a vague explanation without naming the exact rows, columns, and units.","checkIt":"","unitTitle":"Matrices","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S4-U3","num":"03","title":"Vectors in Two Dimensions","cue":"AB = OB − OA, √(x² + y²) · collinearity & area ratios","episodes":[{"id":"S4-05","title":"Vectors Part 1: Column Vectors, Magnitude & Parallel Vectors","goal":"Read column vectors (x over y), compute length with √(x² + y²), and recognise parallel vectors as scalar multiples (b = k a).","watchOut":"Writing a horizontal fraction bar inside a column vector, or forgetting the minus sign when reversing direction (BA = -AB).","checkIt":"","unitTitle":"Vectors in Two Dimensions","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-06","title":"Vectors Part 2: Vector Paths & Position Vectors","goal":"Break any path into known steps using head-to-tail routes and the position-vector shortcut AB = OB - OA.","watchOut":"Reversing the shortcut into OA - OB instead of End minus Start (OB - OA).","checkIt":"","unitTitle":"Vectors in Two Dimensions","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-07","title":"Vectors Part 3: Proving Collinearity & Triangle Area Ratios","goal":"Write the exact 2-part collinearity proof (parallel multiple + shared point) and switch smoothly between similar-triangle area ratios and same-height base ratios.","watchOut":"Proving AB = k BC without stating 'and B is a common point'—that single missing sentence costs the final mark!","checkIt":"","unitTitle":"Vectors in Two Dimensions","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S4-U4","num":"04","title":"Advanced Statistics","cue":"Q1, Median, Q3, SD · S-curves, box plots & comparing","episodes":[{"id":"S4-08","title":"Cumulative Frequency Curves, Quartiles & Percentiles","goal":"Read median (50%), lower quartile (25%), upper quartile (75%), IQR = Q3 - Q1, and 'more than' counts cleanly from an S-curve.","watchOut":"Reading directly off the y-axis for 'more than 60 marks' without subtracting from the total frequency N!","checkIt":"","unitTitle":"Advanced Statistics","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-09","title":"Box-and-Whisker Plots","goal":"Draw and interpret all five values (Min, Q1, Median, Q3, Max) and remember that each section holds 25% of the data.","watchOut":"Thinking a wider box section contains more people—every quarter always holds 25%, just spread further apart.","checkIt":"","unitTitle":"Advanced Statistics","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-10","title":"Standard Deviation (Formula & Calculator Check)","goal":"Calculate standard deviation for ungrouped and grouped data using midpoints, and know how adding/multiplying a constant affects mean and SD.","watchOut":"Forgetting the square root at the very end, or using the sample s instead of population σ mode on the calculator.","checkIt":"","unitTitle":"Advanced Statistics","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-11","title":"Comparing Two Data Sets (Full-Marks Exam Wording)","goal":"Score 2/2 every time by writing one context-linked sentence on average (median/mean) and one on consistency/spread (IQR/SD).","watchOut":"Just copying numbers ('School A has higher mean') without stating what it means in context ('performed better on average' / 'more consistent').","checkIt":"","unitTitle":"Advanced Statistics","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S4-U5","num":"05","title":"Combined Probability","cue":"tree diagrams · grids, with & without replacement","episodes":[{"id":"S4-12","title":"Possibility Diagrams (Two Dice, Coins & Grids)","goal":"Map every equally likely pair cleanly on a 2D possibility grid to count sums, products, and differences without missing outcomes.","watchOut":"Treating (2, 5) and (5, 2) as the same outcome when rolling two dice.","checkIt":"","unitTitle":"Combined Probability","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-13","title":"Probability Tree Diagrams (With & Without Replacement)","goal":"Multiply along branches, add matching final paths, update denominators cleanly when picking without replacement, and use '1 - P(none)' for 'at least one'.","watchOut":"Keeping the denominator the same on the second draw when the question says 'without replacement', or forgetting both orders (RB and BR).","checkIt":"","unitTitle":"Combined Probability","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-14","title":"Mutually Exclusive vs Independent Events","goal":"Know when to add (OR — mutually exclusive) vs multiply (AND — independent), and use Venn diagrams when two events can happen together.","watchOut":"Mixing up 'mutually exclusive' (cannot happen together) with 'independent' (one does not affect the chance of the other).","checkIt":"","unitTitle":"Combined Probability","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S4-U6","num":"06","title":"Problems in Real-World Contexts & O-Level Exam Strategy","cue":"Paper 1 & 2 · bills, travel, packaging & pacing","episodes":[{"id":"S4-15","title":"Real-World Paper 2: Bills, Plans & Best-Buy Decisions","goal":"Break down long Paper 2 financial tables (mobile plans, loan options, electricity bills), compare total costs cleanly, and write a justified recommendation.","watchOut":"Forgetting one-time setup fees or GST in one plan, or recommending an option without showing clear numerical comparison.","checkIt":"","unitTitle":"Problems in Real-World Contexts & O-Level Exam Strategy","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-16","title":"Real-World Paper 2: Travel Schedules, Fuel & Speed Models","goal":"Combine timetables, speed-distance conversions, fuel consumption, and exchange rates to evaluate travel choices and state realistic assumptions.","watchOut":"Writing time like 2 h 30 min as 2.3 hours instead of 2.5 hours, or stating a generic assumption unrelated to your calculation.","checkIt":"","unitTitle":"Problems in Real-World Contexts & O-Level Exam Strategy","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-17","title":"Real-World Paper 2: Packaging, Containers & Space Design","goal":"Combine mensuration, Pythagoras/trigonometry, and unit conversions (1000 cm³ = 1 litre) to check whether items fit or meet safety/cost targets.","watchOut":"Dividing total box volume by item volume without checking whether whole items actually fit along each side length!","checkIt":"","unitTitle":"Problems in Real-World Contexts & O-Level Exam Strategy","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-18","title":"O-Level E-Math Exam Playbook: Paper 1 & Paper 2 Full Marks","goal":"Master the 90-mark / 2 h 15 min pacing for both papers, exact rounding rules (3 s.f., 1 d.p. for angles, 2 d.p. for money), intermediate 5 s.f. precision, and fast sanity checks.","watchOut":"Losing 5–8 silent marks across a paper from premature rounding, missing units, or calculator stuck in Radian mode.","checkIt":"","unitTitle":"Problems in Real-World Contexts & O-Level Exam Strategy","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]}]}],"calculator":[{"id":"CALC-01","title":"Calculator Setup: DEG/RAD Mode, Ans & Storing Values (A, B, C)","goal":"Check DEG vs RAD at a glance, store intermediate 5 s.f. answers in A/B/C using STO so you never lose accuracy marks, use Ans cleanly, and avoid (-3)^2 vs -3^2 traps.","watchOut":"Rounding intermediate steps to 3 s.f. and retyping them—store exact values in A, B, C instead!","checkIt":"Verify your top screen shows 'D' for degree trig and 'R' for radian measure before every trig or circular-measure question.","unitTitle":"Casio fx-97SG X Shortcuts","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"CALC-02","title":"10-Second Answer Checks: Subbing In, STO & Equation Mode","goal":"Verify expansions, factorisations, algebraic fractions, and completing the square by testing x = 1 or storing a test value into X/A; use POLY and SIMUL modes purely to double-check roots after showing full working.","watchOut":"Writing only the calculator POLY answers without showing working (costs all [M1] method marks!), or testing x = 0 alone where errors in x-terms can hide.","checkIt":"Store a solved root in A, type the original equation LHS with A, and confirm it matches RHS to 0.0001.","unitTitle":"Casio fx-97SG X Shortcuts","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"CALC-03","title":"Statistics Mode (STAT): Checking Mean & Standard Deviation Fast","goal":"Turn Frequency ON, enter ungrouped or grouped midpoints into STAT mode, and read exact x-bar, sum(x), sum(x^2), and population standard deviation (sigma_x) to verify your formula working.","watchOut":"Reading sample standard deviation (s_x) instead of population standard deviation (sigma_x), or forgetting to enter class midpoints for grouped tables.","checkIt":"Always sanity-check that Mean sits comfortably between the smallest and largest data values and Standard Deviation is positive and smaller than the range.","unitTitle":"Casio fx-97SG X Shortcuts","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"CALC-04","title":"Table Mode (TABLE): Error-Free Coordinates for Graph Questions","goal":"Use TABLE mode (Start, End, Step) to generate and double-check every (x, y) pair in Paper 2 curve-plotting tables in 20 seconds without negative-sign errors.","watchOut":"Typing the wrong negative sign or missing brackets in fractional/cubic expressions like 2/x or -x^3.","checkIt":"Spot-check one easy point like x = 0 or x = 1 mentally against your TABLE output to be sure you typed the equation right.","unitTitle":"Casio fx-97SG X Shortcuts","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}],"crossovers":[{"id":"XOVER-01","title":"Paper 2 Crossover: Geometry Shapes & Forming Quadratic Equations","goal":"Connect Pythagoras, similar triangles, or trapezium/border areas to 'Show that ax^2 + bx + c = 0', solve cleanly, and reject impossible negative lengths.","watchOut":"Accepting a positive x-value that still makes a side length like (5 - 2x) negative!","checkIt":"Substitute your chosen x back into EVERY side length and check all lengths are positive and give the stated area.","unitTitle":"Paper 2 Mixed-Topic Questions","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"XOVER-02","title":"Paper 2 Crossover: Circle Properties + Trig + Shaded Segments","goal":"Unlock hidden right angles (tangent perpendicular to radius, angle in semicircle), switch smoothly between Cosine/Sine Rule and radians, and compute shaded perimeter and area.","watchOut":"Forgetting to switch the calculator between DEG and RAD mid-question, or missing a straight edge in a shaded perimeter.","checkIt":"Verify shaded segment area is smaller than sector area, and trace the shaded boundary with your finger to count every edge.","unitTitle":"Paper 2 Mixed-Topic Questions","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"XOVER-03","title":"Paper 2 Crossover: Vectors, Ratios & Triangle Area Ratios","goal":"Read parallel vectors from scalar multiples, prove collinearity cleanly, and decide instantly between similar-triangle (l1/l2)^2 vs shared-height (b1/b2) area ratios.","watchOut":"Squaring the base ratio when two triangles share the same vertex/height but are NOT similar.","checkIt":"Ask: 'Are these two triangles exact scaled copies (similar) or do they just share a height?' before picking squared vs linear ratio.","unitTitle":"Paper 2 Mixed-Topic Questions","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"XOVER-04","title":"Paper 2 Crossover: Coordinate Geometry, Intersections & Areas","goal":"Find line equations, intersect two lines via simultaneous equations, locate a fourth parallelogram vertex using vector/midpoint steps, and compute exact triangle areas.","watchOut":"Plotting coordinates roughly in the wrong quadrant and misreading which side is the horizontal/vertical base.","checkIt":"Do a 5-second rough coordinate sketch to confirm your intersection point sits in the right quadrant and your parallel gradients match.","unitTitle":"Paper 2 Mixed-Topic Questions","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}],"examGuides":{"mustMemorise":["Special algebraic identities: (a +/- b)^2 and a^2 - b^2 = (a + b)(a - b)","Completing the square pattern, turning point (h, k), and line of symmetry x = h","All Laws of Indices (zero, negative, fractional)","Map scale area ratio (1 : n^2) and similar solids ratios (l1/l2)^2 and (l1/l2)^3","SOH CAH TOA, Pythagoras' Theorem, and obtuse trig signs: sin(180 - x) = sin x, cos(180 - x) = -cos x","Radian conversions (pi rad = 180 deg), arc length s = r*theta, sector area A = (1/2)*r^2*theta","All Circle Property rules AND their exact short exam reasons","Position vector shortcut AB = OB - OA, magnitude sqrt(x^2 + y^2), and 2-part collinearity proof","Polygon angle sums: interior (n - 2)*180 deg, exterior sum 360 deg","Matrix multiplication compatibility (m x n)(n x p) -> (m x p) and Row-by-Column rule"],"onFormulaSheet":["Compound interest: A = P(1 + r/100)^n","Quadratic equation roots: x = (-b +/- sqrt(b^2 - 4ac)) / (2a)","Curved surface area of cone = pi*r*l; Surface area of sphere = 4*pi*r^2","Volume of cone = (1/3)*pi*r^2*h; Volume of pyramid = (1/3)*base area*h; Volume of sphere = (4/3)*pi*r^3","Area of triangle = (1/2)*a*b*sin(C)","Sine Rule & Cosine Rule","Mean and Standard Deviation formulae (ungrouped & grouped)"],"commandWords":[{"word":"State / Write down","meaning":"1 mark, direct reading — no long working needed."},{"word":"Hence","meaning":"You MUST use your result from the previous part; a different method can score 0."},{"word":"Hence, or otherwise","meaning":"Using the previous part is fastest, though any valid method earns full marks."},{"word":"Show that","meaning":"Work step by step from the given facts to arrive at the exact printed expression — never start by assuming it."},{"word":"Explain why","meaning":"Write 1–2 crisp sentences linking an exact math fact (e.g. (x - 2)^2 >= 0 or higher median) directly to the question's context."}]}}</script>
+  <script id="clarihop-data" type="application/json">{"subjects":[{"id":"emath","short":"E-Math","full":"O-Level Elementary Mathematics","active":true},{"id":"amath","short":"A-Math","full":"O-Level Additional Mathematics","active":false},{"id":"physics","short":"Physics","full":"O-Level Physics","active":false},{"id":"chemistry","short":"Chemistry","full":"O-Level Chemistry","active":false},{"id":"biology","short":"Biology","full":"O-Level Biology","active":false}],"levels":[{"id":"sec1","name":"Secondary 1","short":"Sec 1","units":[{"id":"S1-U1","num":"01","title":"Primes, Factors & Roots","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"2² × 3 × 5 · HCF, LCM & finding the smallest k","episodes":[{"id":"S1-01","title":"Prime Factors & Index Notation","goal":"Break any whole number into prime factors using ladder division and write it neatly in index form.","watchOut":"Treating 1 as a prime number, or stopping before every factor is prime.","checkIt":"","prereqs":[],"unitTitle":"Primes, Factors & Roots","unitId":"S1-U1","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-02","title":"HCF & LCM Made Fast with Prime Factors","goal":"Find HCF (lowest shared powers) and LCM (highest powers of every prime) and solve classic O-Level bell/packing word problems.","watchOut":"Mixing up HCF and LCM powers—picking the highest power for HCF or dropping unshared primes in LCM.","checkIt":"","prereqs":["S1-01"],"unitTitle":"Primes, Factors & Roots","unitId":"S1-U1","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-03","title":"Perfect Squares, Cubes & Finding the Smallest k","goal":"Use even powers (for squares) and multiples of 3 (for cubes) to find square/cube roots and the smallest integer k that makes nk a perfect square or cube.","watchOut":"Forgetting to multiply out all missing prime factors when giving the final value of k.","checkIt":"","prereqs":["S1-01"],"unitTitle":"Primes, Factors & Roots","unitId":"S1-U1","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S1-U2","num":"02","title":"Real Numbers, Rounding & Estimation","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"(−3)² vs −3² · rounding to 3 s.f. & quick estimation","episodes":[{"id":"S1-04","title":"Negative Numbers & Order of Operations","goal":"Handle negative signs reliably in addition, subtraction, multiplication, division, and brackets without calculator slip-ups.","watchOut":"Confusing (-3)^2 = 9 with -3^2 = -9 on paper and on the calculator.","checkIt":"","prereqs":[],"unitTitle":"Real Numbers, Rounding & Estimation","unitId":"S1-U2","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-05","title":"Significant Figures, Decimal Places & Quick Estimation","goal":"Round accurately to 3 significant figures (the O-Level default) and 1 decimal place for angles, and estimate answers to 1 s.f.","watchOut":"Counting leading zeros in 0.00425 as significant figures, or rounding intermediate working too early.","checkIt":"","prereqs":["S1-04"],"unitTitle":"Real Numbers, Rounding & Estimation","unitId":"S1-U2","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S1-U3","num":"03","title":"Basic Algebra & Linear Equations","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"4(2x − 3) = 5 · brackets, factorising & solving for x","episodes":[{"id":"S1-06","title":"Writing Algebraic Expressions & Clean Substitution","goal":"Translate everyday wording into algebra, combine like terms, and substitute negative values safely using brackets.","watchOut":"Combining unlike terms like 3x + 2y into 5xy, or dropping brackets when substituting negative numbers.","checkIt":"","prereqs":["S1-04"],"unitTitle":"Basic Algebra & Linear Equations","unitId":"S1-U3","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-07","title":"Expanding Brackets & Watching Negative Signs","goal":"Expand expressions like 4(2x - 3) - 3(x - 5) cleanly and collect like terms without sign slips.","watchOut":"Forgetting to multiply the second term inside the bracket by the minus sign outside: -3(x - 5) is -3x + 15, not -3x - 15.","checkIt":"","prereqs":["S1-06"],"unitTitle":"Basic Algebra & Linear Equations","unitId":"S1-U3","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-08","title":"Factorising by Pulling Out Common Factors","goal":"Spot the largest shared number and letter across terms and factorise completely (always checking by mentally expanding back).","watchOut":"Stopping halfway—pulling out 2 instead of 6, or leaving 0 instead of 1 when a whole term is factored out.","checkIt":"","prereqs":["S1-07"],"unitTitle":"Basic Algebra & Linear Equations","unitId":"S1-U3","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-09","title":"Solving Linear Equations (Brackets & Fractions)","goal":"Solve linear equations step by step, including clearing denominators cleanly by multiplying through by the LCM.","watchOut":"Multiplying only the fraction by the denominator and forgetting to multiply standalone whole numbers on the other side.","checkIt":"","prereqs":["S1-07"],"unitTitle":"Basic Algebra & Linear Equations","unitId":"S1-U3","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-10","title":"Turning Word Problems into Linear Equations","goal":"Define one clear unknown x, translate age/cost/number sentences into an equation, solve, and check against the question.","watchOut":"Stopping at x when the question asked for the total cost or the older sibling's age.","checkIt":"","prereqs":["S1-09"],"unitTitle":"Basic Algebra & Linear Equations","unitId":"S1-U3","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S1-U4","num":"04","title":"Ratio, Rate & Speed","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"a : b : c · km/h ↔ m/s & distance–time graphs","episodes":[{"id":"S1-11","title":"Simplifying Ratios & Linking Three-Part Ratios","goal":"Simplify ratios with fractions, decimals, and mixed units, and merge a:b and b:c into a:b:c using the LCM of the shared middle term.","watchOut":"Comparing quantities in different units (like 45 cm to 1.2 m) without converting to the same unit first.","checkIt":"","prereqs":["S1-02"],"unitTitle":"Ratio, Rate & Speed","unitId":"S1-U4","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-12","title":"Rate, Best-Buy Comparisons & Unit Conversions","goal":"Calculate unit rates, compare value-for-money offers, and work out multi-stage rates cleanly.","watchOut":"Dividing upside down—always keep the 'per' unit on the bottom.","checkIt":"","prereqs":["S1-11"],"unitTitle":"Ratio, Rate & Speed","unitId":"S1-U4","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-13","title":"Average Speed & Fast km/h ↔ m/s Conversions","goal":"Compute true average speed using Total Distance ÷ Total Time and switch between km/h and m/s effortlessly.","watchOut":"Averaging two speeds directly (like (60 + 40)/2) instead of dividing total distance by total time.","checkIt":"","prereqs":["S1-12"],"unitTitle":"Ratio, Rate & Speed","unitId":"S1-U4","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-14","title":"Reading & Sketching Distance-Time Graphs","goal":"Read flat stops, return journeys, and speed from the gradient of a distance-time graph.","watchOut":"Reading the y-value instead of calculating rise ÷ run when asked for speed, or forgetting to convert minutes to hours.","checkIt":"","prereqs":["S1-13"],"unitTitle":"Ratio, Rate & Speed","unitId":"S1-U4","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S1-U5","num":"05","title":"Percentages & Everyday Money","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"× 1.09 · GST, discounts & finding original prices","episodes":[{"id":"S1-15","title":"Percentage Increase, Decrease & Above 100%","goal":"Use multipliers (e.g. ×1.15, ×0.82) for fast percentage changes and always divide change by the original amount.","watchOut":"Dividing the change by the new value instead of the original value.","checkIt":"","prereqs":[],"unitTitle":"Percentages & Everyday Money","unitId":"S1-U5","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-16","title":"Reverse Percentages (Finding the Original Price)","goal":"Work backwards from a discounted or GST-inclusive price to find 100% cleanly using the unitary method.","watchOut":"Adding 20% back onto a 20%-off sale price instead of setting the sale price equal to 80%.","checkIt":"","prereqs":["S1-15"],"unitTitle":"Percentages & Everyday Money","unitId":"S1-U5","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-17","title":"Discount, GST, Profit & Loss (Singapore Contexts)","goal":"Calculate Singapore café/retail bills with service charge + GST, stacked discounts, and percentage profit or loss on cost price.","watchOut":"Adding a 10% discount and a 20% discount into a 30% discount instead of applying them one after the other.","checkIt":"","prereqs":["S1-16"],"unitTitle":"Percentages & Everyday Money","unitId":"S1-U5","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S1-U6","num":"06","title":"Number Patterns","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"Tₙ = 3n + 2 · spotting patterns & the nth term","episodes":[{"id":"S1-18","title":"Number Patterns & Finding the nth Term","goal":"Spot constant-difference rules, square-number rules, and visual tile patterns to write the general nth term and check whether a number belongs in the sequence.","watchOut":"Getting the starting offset wrong—always test your nth-term formula with n = 1, 2, and 3.","checkIt":"","prereqs":["S1-06"],"unitTitle":"Number Patterns","unitId":"S1-U6","levelId":"sec1","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S1-U7","num":"07","title":"Angles, Triangles & Polygons","strand":"geometry_and_measurement","strandLabel":"Geometry & Measurement","cue":"Z, F & C angles · (n − 2) × 180° & 360° ÷ n","episodes":[{"id":"S1-19","title":"Angle Rules & Parallel Lines (Z, F and C Angles)","goal":"Find unknown angles using straight-line, point, vertically opposite, corresponding, alternate, and interior angle rules—and draw helper parallel lines when needed.","watchOut":"Assuming two lines are parallel just because they look parallel—only use parallel rules when arrow markings or the question say so.","checkIt":"","prereqs":[],"unitTitle":"Angles, Triangles & Polygons","unitId":"S1-U7","levelId":"sec1","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-20","title":"Triangles & Special Quadrilaterals","goal":"Use exterior angle of a triangle, isosceles triangle base angles, and properties of parallelograms, rhombuses, kites, and trapeziums.","watchOut":"Forgetting that a rhombus has perpendicular diagonals that bisect angles, whereas a general parallelogram does not.","checkIt":"","prereqs":["S1-19"],"unitTitle":"Angles, Triangles & Polygons","unitId":"S1-U7","levelId":"sec1","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-21","title":"Interior & Exterior Angles of Polygons","goal":"Use (n - 2) × 180° for interior sums and 360° ÷ n for regular exterior angles—the fastest shortcut to find the number of sides.","watchOut":"Forgetting that interior + exterior = 180° at each corner, or using 360° ÷ n on an irregular polygon.","checkIt":"","prereqs":["S1-20"],"unitTitle":"Angles, Triangles & Polygons","unitId":"S1-U7","levelId":"sec1","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S1-U8","num":"08","title":"Perimeter, Area & Volume Basics","strand":"geometry_and_measurement","strandLabel":"Geometry & Measurement","cue":"πr²h · parallelograms, trapeziums, prisms & cylinders","episodes":[{"id":"S1-22","title":"Area & Perimeter of Parallelograms, Trapeziums & Composite Shapes","goal":"Calculate areas using perpendicular height (never slant side) and split or subtract composite shapes cleanly.","watchOut":"Using the slanted edge instead of the perpendicular height in a parallelogram or trapezium.","checkIt":"","prereqs":[],"unitTitle":"Perimeter, Area & Volume Basics","unitId":"S1-U8","levelId":"sec1","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S1-23","title":"Prisms & Cylinders: Volume and Total Surface Area","goal":"Use Cross-Section Area × Length for any prism or cylinder, and unfold nets so no face is missed in total surface area.","watchOut":"Including the top circle on an open cylinder, or using diameter instead of radius in πr².","checkIt":"","prereqs":["S1-22"],"unitTitle":"Perimeter, Area & Volume Basics","unitId":"S1-U8","levelId":"sec1","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S1-U9","num":"09","title":"Statistical Charts & Misleading Graphs","strand":"statistics_and_probability","strandLabel":"Statistics & Probability","cue":"pie charts · bar graphs & spotting misleading axes","episodes":[{"id":"S1-24","title":"Pie Charts, Bar Graphs & Spotting Misleading Graphs","goal":"Calculate pie-chart angles and explain in one crisp sentence why a truncated y-axis or scaled 3D icon misleads readers.","watchOut":"Saying 'the graph is wrong' without naming the exact feature (e.g. vertical axis does not start from 0, making the bar look twice as tall).","checkIt":"","prereqs":["S1-15"],"unitTitle":"Statistical Charts & Misleading Graphs","unitId":"S1-U9","levelId":"sec1","strand":"statistics_and_probability","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]}]},{"id":"sec2","name":"Secondary 2","short":"Sec 2","units":[{"id":"S2-U1","num":"01","title":"Linear Graphs & Simultaneous Equations","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"y = mx + c · finding x and y from two equations","episodes":[{"id":"S2-01","title":"Straight-Line Graphs: Gradient & y = mx + c","goal":"Understand gradient as rise over run, read m and c directly from y = mx + c, and sketch positive, negative, horizontal, and vertical lines.","watchOut":"Swapping horizontal (y = k) and vertical (x = k) lines, or mixing up run ÷ rise.","checkIt":"","prereqs":["S1-09"],"unitTitle":"Linear Graphs & Simultaneous Equations","unitId":"S2-U1","levelId":"sec2","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-02","title":"Simultaneous Equations: Elimination Method","goal":"Match the number in front of x or y, decide whether to add or subtract (Same Sign Subtract, Different Sign Add), and solve for both unknowns.","watchOut":"Forgetting to multiply every term (including the right-hand side) when scaling an equation.","checkIt":"","prereqs":["S1-09"],"unitTitle":"Linear Graphs & Simultaneous Equations","unitId":"S2-U1","levelId":"sec2","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-03","title":"Simultaneous Equations: Substitution, Graphs & Word Problems","goal":"Use substitution when one letter is already alone, interpret the intersection point on a graph, and set up two equations from word problems.","watchOut":"Substituting an equation back into itself and getting 0 = 0, or forgetting to state both x and y at the end.","checkIt":"","prereqs":["S2-01","S2-02"],"unitTitle":"Linear Graphs & Simultaneous Equations","unitId":"S2-U1","levelId":"sec2","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S2-U2","num":"02","title":"Quadratic Expansion, Factorisation & Solving","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"(a ± b)², a² − b² · cross method & solving = 0","episodes":[{"id":"S2-04","title":"Expanding Double Brackets & the 3 Special Identities","goal":"Expand (ax + b)(cx + d) cleanly and apply (a + b)², (a - b)², and (a + b)(a - b) = a² - b² both algebraically and for mental-number tricks.","watchOut":"Writing (x + 3)² = x² + 9 and dropping the middle 2ab term.","checkIt":"","prereqs":["S1-07"],"unitTitle":"Quadratic Expansion, Factorisation & Solving","unitId":"S2-U2","levelId":"sec2","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-05","title":"Factorising Quadratics with the Cross Method","goal":"Factorise x² + bx + c and ax² + bx + c reliably using the cross method, always checking for a common factor first.","watchOut":"Skipping a common factor at the start (e.g. 2x² + 10x + 12) or misplacing negative signs on the cross arms.","checkIt":"","prereqs":["S2-04"],"unitTitle":"Quadratic Expansion, Factorisation & Solving","unitId":"S2-U2","levelId":"sec2","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-06","title":"Factorising by Grouping & Difference of Two Squares","goal":"Factorise 4-term expressions by pairing and spot hidden a² - b² patterns like 18x² - 50y² or (x + 1)² - 9.","watchOut":"Forgetting to factor out a common number first (2(9x² - 25y²)) or mishandling minus signs when grouping the last two terms.","checkIt":"","prereqs":["S2-05"],"unitTitle":"Quadratic Expansion, Factorisation & Solving","unitId":"S2-U2","levelId":"sec2","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-07","title":"Solving Quadratic Equations by Factorisation","goal":"Move all terms to one side (= 0), factorise completely, and use the zero-product rule to find both roots.","watchOut":"Dividing both sides by x in x² = 5x and accidentally losing the solution x = 0.","checkIt":"","prereqs":["S2-05"],"unitTitle":"Quadratic Expansion, Factorisation & Solving","unitId":"S2-U2","levelId":"sec2","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S2-U3","num":"03","title":"Algebraic Fractions & Formulae","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"1/(x − 2) − 3/(x + 1) · making a letter the subject","episodes":[{"id":"S2-08","title":"Simplifying, Multiplying & Dividing Algebraic Fractions","goal":"Factorise top and bottom before cancelling whole factors, and flip the second fraction when dividing.","watchOut":"Cancelling parts of an addition—crossing out x in (x + 3)/x is illegal; only cancel whole multiplied factors!","checkIt":"","prereqs":["S2-05","S2-06"],"unitTitle":"Algebraic Fractions & Formulae","unitId":"S2-U3","levelId":"sec2","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-09","title":"Adding & Subtracting Algebraic Fractions","goal":"Combine fractions with linear or quadratic denominators using a single common denominator, including recognising (b - a) = -(a - b).","watchOut":"Forgetting brackets around the second numerator after a minus sign—causing sign errors on the last term.","checkIt":"","prereqs":["S2-08"],"unitTitle":"Algebraic Fractions & Formulae","unitId":"S2-U3","levelId":"sec2","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-10","title":"Changing the Subject of a Formula","goal":"Rearrange formulae with roots, squares, fractions, and cases where the target letter appears twice (group & factorise).","watchOut":"Forgetting the ± when taking a square root, or leaving the target letter on both sides of the equals sign.","checkIt":"","prereqs":["S1-08","S1-09"],"unitTitle":"Algebraic Fractions & Formulae","unitId":"S2-U3","levelId":"sec2","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-11","title":"Solving Fractional Equations Cleanly","goal":"Cross-multiply or multiply through by the common denominator to turn fractional equations into linear or quadratic equations.","watchOut":"Cross-multiplying before combining two fractions on the same side into a single fraction.","checkIt":"","prereqs":["S2-07","S2-09"],"unitTitle":"Algebraic Fractions & Formulae","unitId":"S2-U3","levelId":"sec2","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S2-U4","num":"04","title":"Direct & Inverse Proportion and Map Scales","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"y = kx, y = k/x² · map scales (length vs area)","episodes":[{"id":"S2-12","title":"Direct Proportion (y = kx, kx² and More)","goal":"Write the equation with constant k, solve for k using the given pair, and compute percentage changes when x doubles or halves.","watchOut":"Forgetting to square or cube the scale factor when y is proportional to x² or x³.","checkIt":"","prereqs":["S1-11"],"unitTitle":"Direct & Inverse Proportion and Map Scales","unitId":"S2-U4","levelId":"sec2","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-13","title":"Inverse Proportion (Workers, Days & y = k/x²)","goal":"Model inverse relationships like y = k/x and y = k/√x, sketch their curved graphs, and solve classic worker-days problems.","watchOut":"Assuming more workers means more days, or forgetting that doubling x makes y four times smaller when y = k/x².","checkIt":"","prereqs":["S2-12"],"unitTitle":"Direct & Inverse Proportion and Map Scales","unitId":"S2-U4","levelId":"sec2","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-14","title":"Map Scales: Distance Ratio vs Area Ratio","goal":"Convert 1 : n scales into 1 cm : ___ km for length, then square both sides (1 cm² : ___ km²) for area questions.","watchOut":"Using the linear scale directly for area, or forgetting that 1 km = 100,000 cm (five zeros!).","checkIt":"","prereqs":["S1-11"],"unitTitle":"Direct & Inverse Proportion and Map Scales","unitId":"S2-U4","levelId":"sec2","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S2-U5","num":"05","title":"Linear Inequalities","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"a < bx + c ≤ d · flipping the sign & number lines","episodes":[{"id":"S2-15","title":"Linear Inequalities & the Sign-Flip Rule","goal":"Solve linear inequalities, flip the sign whenever multiplying or dividing by a negative number, and draw open vs shaded circles on a number line.","watchOut":"Forgetting to flip < to > when dividing by a negative number, or shading the circle for strict < / >.","checkIt":"","prereqs":["S1-09"],"unitTitle":"Linear Inequalities","unitId":"S2-U5","levelId":"sec2","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-16","title":"Compound Inequalities & Largest/Smallest Integer Questions","goal":"Split a < bx + c ≤ d into two linked inequalities, combine their overlap on a number line, and pick the exact integer or prime solutions.","watchOut":"Picking 4 as the largest integer when x < 4 (it must be 3!), or picking a non-prime when the question asks for a prime number.","checkIt":"","prereqs":["S2-15"],"unitTitle":"Linear Inequalities","unitId":"S2-U5","levelId":"sec2","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S2-U6","num":"06","title":"Congruence & Similarity","strand":"geometry_and_measurement","strandLabel":"Geometry & Measurement","cue":"SSS, SAS, AA, RHS · matching sides & scale factors","episodes":[{"id":"S2-17","title":"Congruent Triangles: SSS, SAS, ASA, AAS & RHS","goal":"Write crisp 3-line congruence proofs with matched vertex order and know why SSA and AAA do NOT prove congruence.","watchOut":"Writing the triangle vertices in the wrong order or using SAS when the angle is not tucked between the two sides.","checkIt":"","prereqs":["S1-20"],"unitTitle":"Congruence & Similarity","unitId":"S2-U6","levelId":"sec2","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-18","title":"Similar Triangles & Matching Corresponding Sides","goal":"Prove similarity (AA, SAS, SSS), redraw overlapping triangles side by side, and match ratios cleanly to find missing lengths.","watchOut":"In nested triangles, using only the bottom slice instead of the full side length of the bigger triangle.","checkIt":"","prereqs":["S2-17"],"unitTitle":"Congruence & Similarity","unitId":"S2-U6","levelId":"sec2","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S2-U7","num":"07","title":"Pythagoras, Right-Angled Trig & 3D Solids","strand":"geometry_and_measurement","strandLabel":"Geometry & Measurement","cue":"a² + b² = c², SOH CAH TOA · cones & spheres","episodes":[{"id":"S2-19","title":"Pythagoras' Theorem & Proving a Right Angle","goal":"Find the hypotenuse (add squares) or a shorter side (subtract squares), and use the converse to prove a triangle is right-angled.","watchOut":"Adding squares when finding a shorter side, or assuming the longest side isn't opposite the 90° angle.","checkIt":"","prereqs":["S1-03"],"unitTitle":"Pythagoras, Right-Angled Trig & 3D Solids","unitId":"S2-U7","levelId":"sec2","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-20","title":"Right-Angled Trigonometry (SOH CAH TOA)","goal":"Label Opposite, Adjacent, and Hypotenuse relative to the given angle, pick sin/cos/tan, and find unknown sides and angles (1 d.p.).","watchOut":"Leaving the calculator in Radian mode instead of Degree mode, or swapping Opposite and Adjacent.","checkIt":"","prereqs":["S2-19"],"unitTitle":"Pythagoras, Right-Angled Trig & 3D Solids","unitId":"S2-U7","levelId":"sec2","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-21","title":"Pyramids, Cones & Spheres (Volume & Surface Area)","goal":"Apply volume and curved surface area formulae for pyramids, cones, spheres, and hemispheres, and solve composite-solid & melting-recasting questions.","watchOut":"Using perpendicular height h instead of slant height l in πrl, or forgetting the flat circular base of a solid hemisphere (3πr², not 2πr²).","checkIt":"","prereqs":["S1-23","S2-19"],"unitTitle":"Pythagoras, Right-Angled Trig & 3D Solids","unitId":"S2-U7","levelId":"sec2","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S2-U8","num":"08","title":"Core Statistics & Single-Event Probability","strand":"statistics_and_probability","strandLabel":"Statistics & Probability","cue":"dot diagrams, stem-and-leaf · mean, median, mode & P(event)","episodes":[{"id":"S2-22","title":"Dot Diagrams, Stem-and-Leaf & Histograms","goal":"Read and draw dot diagrams, back-to-back stem-and-leaf diagrams (with keys), and equal-width histograms cleanly.","watchOut":"Forgetting to include a key on a stem-and-leaf diagram, or misreading the middle values in a back-to-back layout.","checkIt":"","prereqs":["S1-24"],"unitTitle":"Core Statistics & Single-Event Probability","unitId":"S2-U8","levelId":"sec2","strand":"statistics_and_probability","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-23","title":"Mean, Median & Mode (Ungrouped & Grouped Data)","goal":"Calculate mean (using class midpoints for grouped tables), median, and mode accurately, and choose the best average for skewed data.","watchOut":"Forgetting to order the data before finding the median, or dividing by the number of rows instead of the total frequency.","checkIt":"","prereqs":["S2-22"],"unitTitle":"Core Statistics & Single-Event Probability","unitId":"S2-U8","levelId":"sec2","strand":"statistics_and_probability","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S2-24","title":"Probability of Single Events & Complementary Events","goal":"Calculate P(event) as a simplified fraction between 0 and 1, and use P(not A) = 1 - P(A) to save time.","watchOut":"Giving a probability greater than 1 or writing a ratio like 3:5 instead of the fraction 3/8.","checkIt":"","prereqs":[],"unitTitle":"Core Statistics & Single-Event Probability","unitId":"S2-U8","levelId":"sec2","strand":"statistics_and_probability","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]}]},{"id":"sec3","name":"Secondary 3","short":"Sec 3","units":[{"id":"S3-U1","num":"01","title":"Quadratic Equations & Functions","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"ax² + bx + c, a(x − h)² + k · turning points & U-curves","episodes":[{"id":"S3-01","title":"Completing the Square & Turning Points","goal":"See completing the square visually as filling a missing square corner, rewrite ax² + bx + c as a(x - h)² + k, and read the turning point and line of symmetry instantly.","watchOut":"Flipping the x-sign of the turning point, or forgetting to multiply the subtracted square by a before taking it outside.","checkIt":"Sub x = 1 into both original and completed-square forms (both must match), or store roots into calculator memory STO -> A and verify LHS = 0.","prereqs":["S2-04"],"unitTitle":"Quadratic Equations & Functions","unitId":"S3-U1","levelId":"sec3","strand":"number_and_algebra","available":true,"worksheetUrl":"emath/ep01/worksheet.pdf","solutionsUrl":"emath/ep01/solutions.pdf","videoUrl":"https://youtu.be/nRU4Vb3n0RQ"},{"id":"S3-02","title":"Quadratic Formula & Fractional Equations","goal":"Rearrange fractional equations into ax² + bx + c = 0 and solve cleanly with the quadratic formula to 2 decimal places.","watchOut":"Dropping brackets around a negative b in b² - 4ac, or forgetting to divide the entire numerator by 2a.","checkIt":"","prereqs":["S3-01","S2-07","S2-11"],"unitTitle":"Quadratic Equations & Functions","unitId":"S3-U1","levelId":"sec3","strand":"number_and_algebra","available":true,"worksheetUrl":"emath/ep02/worksheet.pdf","solutionsUrl":"emath/ep02/solutions.pdf","videoUrl":"https://youtu.be/SGMzSuclvPE"},{"id":"S3-03","title":"Sketching Quadratic Graphs (Roots, Turning Point & Symmetry)","goal":"Sketch any U-shaped or n-shaped curve with all four exam-required labels: shape, y-intercept, x-intercepts (if any), and turning point.","watchOut":"Drawing a sharp V-corner at the turning point, or forgetting to label the y-intercept when x = 0.","checkIt":"","prereqs":["S3-01","S3-02","S2-07"],"unitTitle":"Quadratic Equations & Functions","unitId":"S3-U1","levelId":"sec3","strand":"number_and_algebra","available":true,"worksheetUrl":"emath/ep03/worksheet.pdf","solutionsUrl":"emath/ep03/solutions.pdf","videoUrl":"https://youtu.be/nLKZBUr73Gk"},{"id":"S3-04","title":"Quadratic Word Problems (Speed, Area & Rates)","goal":"Set up classic O-Level 'time saved = difference of two fractions' and area equations, show the given quadratic, solve, and reject impossible negative roots.","watchOut":"Subtracting the fractions in the wrong order (always: slower/larger time minus faster/smaller time) or forgetting to write 'rejected since x > 0'.","checkIt":"","prereqs":["S3-02","S1-13"],"unitTitle":"Quadratic Equations & Functions","unitId":"S3-U1","levelId":"sec3","strand":"number_and_algebra","available":true,"worksheetUrl":"emath/ep04/worksheet.pdf","solutionsUrl":"emath/ep04/solutions.pdf","videoUrl":"https://youtu.be/AoRfuPu6hXo"}]},{"id":"S3-U2","num":"02","title":"Indices & Standard Form","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"x⁻², aᵐ⁄ⁿ, 3.2 × 10⁵ · power rules & prefixes","episodes":[{"id":"S3-05","title":"Laws of Indices: Positive, Zero & Negative Powers","goal":"Simplify expressions using all index laws cleanly and turn negative powers into positive fractions (always giving answers in positive index form).","watchOut":"Thinking 2x⁰ = 1 (it is 2 × 1 = 2!) or turning 3x⁻² into 1/(3x²) instead of 3/x².","checkIt":"","prereqs":["S1-01"],"unitTitle":"Indices & Standard Form","unitId":"S3-U2","levelId":"sec3","strand":"number_and_algebra","available":true,"worksheetUrl":"emath/ep05/worksheet.pdf","solutionsUrl":"emath/ep05/solutions.pdf","videoUrl":"https://youtu.be/UGe9_XcOJBc"},{"id":"S3-06","title":"Fractional Indices & Solving Index Equations","goal":"Read a^(m/n) as 'n-th root, then power m', and solve index equations by converting both sides to the same prime base.","watchOut":"Forgetting to raise the number in front of x to the power as well: (8x⁶)^(1/3) = 2x², not 8x².","checkIt":"","prereqs":["S3-05"],"unitTitle":"Indices & Standard Form","unitId":"S3-U2","levelId":"sec3","strand":"number_and_algebra","available":true,"worksheetUrl":"emath/ep06/worksheet.pdf","solutionsUrl":"emath/ep06/solutions.pdf","videoUrl":"https://youtu.be/6hSDc1Nenns"},{"id":"S3-07","title":"Standard Form & Prefixes (Mega, Micro, Nano)","goal":"Write very large and very small numbers as A × 10^n (1 ≤ A < 10), convert metric prefixes (G, M, k, m, μ, n), and compute without losing powers of 10.","watchOut":"Leaving 32.5 × 10⁴ as the final answer instead of shifting it to 3.25 × 10⁵.","checkIt":"","prereqs":["S3-05"],"unitTitle":"Indices & Standard Form","unitId":"S3-U2","levelId":"sec3","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S3-U3","num":"03","title":"Practical Financial Math","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"P(1 + r/100)ⁿ · interest, hire purchase & tax","episodes":[{"id":"S3-08","title":"Simple vs Compound Interest (Yearly & Monthly)","goal":"Apply I = PRT/100 and A = P(1 + r/100)^n, adjusting both rate and number of periods when interest compounds half-yearly or monthly.","watchOut":"Giving the total amount A when the question asked only for the compound interest earned (I = A - P).","checkIt":"","prereqs":["S1-15"],"unitTitle":"Practical Financial Math","unitId":"S3-U3","levelId":"sec3","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-09","title":"Hire Purchase, Income Tax & Money Exchange","goal":"Work out hire-purchase deposits + instalments, progressive Singapore income tax tiers, and two-way currency exchange problems.","watchOut":"Charging hire-purchase interest on the full price instead of the remaining balance after subtracting the deposit.","checkIt":"","prereqs":["S3-08"],"unitTitle":"Practical Financial Math","unitId":"S3-U3","levelId":"sec3","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S3-U4","num":"04","title":"Coordinate Geometry","strand":"geometry_and_measurement","strandLabel":"Geometry & Measurement","cue":"(y₂ − y₁)/(x₂ − x₁) · length, parallel lines & areas","episodes":[{"id":"S3-10","title":"Coordinate Geometry: Length, Gradient & y = mx + c","goal":"Find the distance between two points, the gradient between them, and the exact equation of a straight line passing through two points.","watchOut":"Mixing up the order of points between top and bottom of (y₂ - y₁)/(x₂ - x₁), or subtracting negative coordinates wrongly.","checkIt":"","prereqs":["S2-01","S2-19"],"unitTitle":"Coordinate Geometry","unitId":"S3-U4","levelId":"sec3","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-11","title":"Parallel Lines, Intercepts & Triangle Areas on Graphs","goal":"Use equal gradients for parallel lines, find x- and y-intercepts cleanly, and calculate areas of triangles and trapeziums on coordinate axes.","watchOut":"Forgetting to rearrange 2x + 3y = 6 into y = mx + c before reading the gradient (m is -2/3, not 2!).","checkIt":"","prereqs":["S3-10"],"unitTitle":"Coordinate Geometry","unitId":"S3-U4","levelId":"sec3","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S3-U5","num":"05","title":"Graphs of Functions & Motion Graphs","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"x³, 1/x, 2ˣ · tangents, curve = line & speed–time graphs","episodes":[{"id":"S3-12","title":"Recognising Cubic, Reciprocal & Exponential Graphs","goal":"Match graph shapes instantly for y = ax³, y = a/x, y = a/x², and y = ka^x, and plot smooth curves accurately on graph paper.","watchOut":"Connecting plotted points with a ruler instead of a single smooth freehand curve, or crossing the asymptote at x = 0.","checkIt":"","prereqs":["S3-03"],"unitTitle":"Graphs of Functions & Motion Graphs","unitId":"S3-U5","levelId":"sec3","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-13","title":"Drawing Tangents & Adding a Straight Line to Solve Equations","goal":"Draw a clean tangent to estimate gradient at a point, and rearrange an equation into Curve = Line to read off solutions from the intersection.","watchOut":"Choosing two points too close together on the tangent line (always span a wide right-angled triangle for accurate rise ÷ run).","checkIt":"","prereqs":["S3-12"],"unitTitle":"Graphs of Functions & Motion Graphs","unitId":"S3-U5","levelId":"sec3","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-14","title":"Speed–Time Graphs: Acceleration & Area Under the Graph","goal":"Read acceleration/deceleration from the gradient of a speed–time graph, find total distance from the area under the graph, and sketch matching distance–time graphs.","watchOut":"Confusing a flat horizontal line on a speed–time graph with stopping—it means constant speed, not zero speed!","checkIt":"","prereqs":["S1-14","S3-10"],"unitTitle":"Graphs of Functions & Motion Graphs","unitId":"S3-U5","levelId":"sec3","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S3-U6","num":"06","title":"Further Trigonometry, Bearings & 3D Problems","strand":"geometry_and_measurement","strandLabel":"Geometry & Measurement","cue":"½ab sin C, Sine & Cosine Rule · bearings & 3D shapes","episodes":[{"id":"S3-15","title":"Obtuse Angles & Area of Any Triangle (½ab sin C)","goal":"Use sin(180° - θ) = sin θ and cos(180° - θ) = -cos θ without a calculator, and find areas with ½ab sin C (included angle!).","watchOut":"Forgetting the minus sign on cos(obtuse angle), or picking an angle that is not tucked between sides a and b.","checkIt":"","prereqs":["S2-20"],"unitTitle":"Further Trigonometry, Bearings & 3D Problems","unitId":"S3-U6","levelId":"sec3","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-16","title":"The Sine Rule (Pairs Across a Triangle)","goal":"Spot an opposite angle-side pair, put the unknown on top, and check whether an obtuse angle (180° - θ) is needed.","watchOut":"Stopping at the acute calculator angle when the diagram or question clearly specifies an obtuse angle.","checkIt":"","prereqs":["S3-15"],"unitTitle":"Further Trigonometry, Bearings & 3D Problems","unitId":"S3-U6","levelId":"sec3","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-17","title":"The Cosine Rule (Two Sides & Included Angle, or All Three Sides)","goal":"Use a² = b² + c² - 2bc cos A to find a side or rearrange cleanly to find an angle—and know instantly when to pick Sine vs Cosine Rule.","watchOut":"Subtracting 2bc before multiplying by cos A, or forgetting to take the square root at the end.","checkIt":"","prereqs":["S3-16"],"unitTitle":"Further Trigonometry, Bearings & 3D Problems","unitId":"S3-U6","levelId":"sec3","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-18","title":"Bearings, Angles of Elevation & Depression","goal":"Measure bearings clockwise from North as 3-digit angles (045°), find reverse bearings using parallel North lines, and draw horizontal lines for elevation/depression.","watchOut":"Measuring from the wrong point ('bearing of A from B' starts at B's North line!) or measuring elevation from the vertical wall instead of the horizontal.","checkIt":"","prereqs":["S1-19","S3-17"],"unitTitle":"Further Trigonometry, Bearings & 3D Problems","unitId":"S3-U6","levelId":"sec3","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-19","title":"3D Trigonometry & Shortest Distance Problems","goal":"Pull out clean 2D flat triangles from 3D boxes, pyramids, and flagpoles, and find the greatest angle of elevation using the shortest perpendicular distance.","watchOut":"Assuming an angle looks 90° in a 3D sketch without checking whether the line is truly perpendicular to the base plane.","checkIt":"","prereqs":["S3-18"],"unitTitle":"Further Trigonometry, Bearings & 3D Problems","unitId":"S3-U6","levelId":"sec3","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S3-U7","num":"07","title":"Arcs, Sectors & Radian Measure","strand":"geometry_and_measurement","strandLabel":"Geometry & Measurement","cue":"s = rθ, ½r²θ · radians & shaded segment areas","episodes":[{"id":"S3-20","title":"Arc Length & Sector Area (Degrees)","goal":"Treat arc length and sector area as simple fractions (θ/360°) of a full circle, and remember to add two radii for the perimeter of a sector.","watchOut":"Giving only the curved arc length when the question asks for the perimeter of the sector (perimeter = arc + 2r!).","checkIt":"","prereqs":["S1-22"],"unitTitle":"Arcs, Sectors & Radian Measure","unitId":"S3-U7","levelId":"sec3","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-21","title":"Radians: Converting, s = rθ, Sector & Shaded Segments","goal":"Convert smoothly between degrees and radians (π rad = 180°), apply s = rθ and A = ½r²θ, and find shaded segment areas (Sector − Triangle).","watchOut":"Forgetting to switch the calculator to Radian mode when evaluating ½r² sin θ inside a segment-area question!","checkIt":"","prereqs":["S3-15","S3-20"],"unitTitle":"Arcs, Sectors & Radian Measure","unitId":"S3-U7","levelId":"sec3","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S3-U8","num":"08","title":"Similar Areas & Volumes","strand":"geometry_and_measurement","strandLabel":"Geometry & Measurement","cue":"(l₁/l₂)², (l₁/l₂)³ · area, volume & mass ratios","episodes":[{"id":"S3-22","title":"Area & Volume Ratios of Similar Figures & Solids","goal":"Move smoothly between length ratio (l₁/l₂), area ratio (l₁/l₂)², and volume/mass ratio (l₁/l₂)³, plus non-similar triangles sharing the same height.","watchOut":"Applying (l₁/l₂)² to two triangles that share the same height but are NOT similar (their area ratio is just base₁/base₂!).","checkIt":"","prereqs":["S2-18"],"unitTitle":"Similar Areas & Volumes","unitId":"S3-U8","levelId":"sec3","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S3-U9","num":"09","title":"Properties of Circles","strand":"geometry_and_measurement","strandLabel":"Geometry & Measurement","cue":"chords, tangents · semicircle, centre, same segment & cyclic quads","episodes":[{"id":"S3-23","title":"Circle Properties Part 1: Chords & Tangents","goal":"Use perpendicular bisector of a chord, equal chords equidistant from centre, tangent ⊥ radius, and equal tangents from an external point.","watchOut":"Forgetting that all radii in a circle are equal—spotting hidden isosceles triangles unlocks half of all circle questions.","checkIt":"","prereqs":["S2-19"],"unitTitle":"Properties of Circles","unitId":"S3-U9","levelId":"sec3","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-24","title":"Circle Properties Part 2: Semicircle, Centre & Same Segment","goal":"Spot angle in a semicircle (90°), angle at centre = 2 × angle at circumference, and angles in the same segment—writing exact SEAB reason wording.","watchOut":"Applying 'angle at centre = 2 × angle at circumference' to angles standing on different arcs, or forgetting the reflex centre angle case.","checkIt":"","prereqs":["S3-23"],"unitTitle":"Properties of Circles","unitId":"S3-U9","levelId":"sec3","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S3-25","title":"Circle Properties Part 3: Cyclic Quadrilaterals & Exam Proofs","goal":"Apply opposite angles of a cyclic quadrilateral (sum = 180°) and chain 2–3 circle properties cleanly in multi-part O-Level exam proofs.","watchOut":"Treating a quadrilateral with one corner at the circle centre O as a cyclic quadrilateral—all FOUR corners must sit on the circumference!","checkIt":"","prereqs":["S3-24"],"unitTitle":"Properties of Circles","unitId":"S3-U9","levelId":"sec3","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]}]},{"id":"sec4","name":"Secondary 4","short":"Sec 4","units":[{"id":"S4-U1","num":"01","title":"Set Language & Venn Diagrams","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"∈, ∅, A′, A ∩ B · shading Venn regions & overlaps","episodes":[{"id":"S4-01","title":"Set Notation Made Simple (∈, ∅, ε, A' and ⊂)","goal":"Read and list sets from set-builder notation, distinguish element (∈) from subset (⊂), and find complements A' and n(A).","watchOut":"Writing {∅} instead of ∅ for the empty set, or forgetting to stay inside the given universal set ε.","checkIt":"","prereqs":["S2-16"],"unitTitle":"Set Language & Venn Diagrams","unitId":"S4-U1","levelId":"sec4","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-02","title":"Venn Diagrams: Shading Regions & Solving Word Problems","goal":"Use the numbered-region trick to shade A' ∩ B or (A ∪ B)' with 100% accuracy, and solve max/min overlap word problems.","watchOut":"Double-counting the overlap n(A ∩ B) when filling in a Venn diagram—always fill the middle intersection first.","checkIt":"","prereqs":["S4-01"],"unitTitle":"Set Language & Venn Diagrams","unitId":"S4-U1","levelId":"sec4","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S4-U2","num":"02","title":"Matrices","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"Row × Column · adding, multiplying & entry meanings","episodes":[{"id":"S4-03","title":"Matrices Part 1: Order, Adding, Subtracting & Scalars","goal":"State matrix order as Rows × Columns, add/subtract matching positions, and multiply every entry by a scalar.","watchOut":"Writing Columns × Rows instead of Rows × Columns (remember: R before C, like RC car).","checkIt":"","prereqs":[],"unitTitle":"Matrices","unitId":"S4-U2","levelId":"sec4","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-04","title":"Matrices Part 2: Multiplying & Explaining What Each Entry Means","goal":"Check compatibility (m×n)(n×p) → (m×p), multiply Row by Column cleanly, and write exact one-sentence real-world interpretations of product matrices.","watchOut":"Assuming AB = BA (matrix multiplication order matters!) or writing a vague explanation without naming the exact rows, columns, and units.","checkIt":"","prereqs":["S4-03"],"unitTitle":"Matrices","unitId":"S4-U2","levelId":"sec4","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S4-U3","num":"03","title":"Vectors in Two Dimensions","strand":"geometry_and_measurement","strandLabel":"Geometry & Measurement","cue":"AB = OB − OA, √(x² + y²) · collinearity & area ratios","episodes":[{"id":"S4-05","title":"Vectors Part 1: Column Vectors, Magnitude & Parallel Vectors","goal":"Read column vectors (x over y), compute length with √(x² + y²), and recognise parallel vectors as scalar multiples (b = k a).","watchOut":"Writing a horizontal fraction bar inside a column vector, or forgetting the minus sign when reversing direction (BA = -AB).","checkIt":"","prereqs":["S2-19"],"unitTitle":"Vectors in Two Dimensions","unitId":"S4-U3","levelId":"sec4","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-06","title":"Vectors Part 2: Vector Paths & Position Vectors","goal":"Break any path into known steps using head-to-tail routes and the position-vector shortcut AB = OB - OA.","watchOut":"Reversing the shortcut into OA - OB instead of End minus Start (OB - OA).","checkIt":"","prereqs":["S4-05"],"unitTitle":"Vectors in Two Dimensions","unitId":"S4-U3","levelId":"sec4","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-07","title":"Vectors Part 3: Proving Collinearity & Triangle Area Ratios","goal":"Write the exact 2-part collinearity proof (parallel multiple + shared point) and switch smoothly between similar-triangle area ratios and same-height base ratios.","watchOut":"Proving AB = k BC without stating 'and B is a common point'—that single missing sentence costs the final mark!","checkIt":"","prereqs":["S3-22","S4-06"],"unitTitle":"Vectors in Two Dimensions","unitId":"S4-U3","levelId":"sec4","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S4-U4","num":"04","title":"Advanced Statistics","strand":"statistics_and_probability","strandLabel":"Statistics & Probability","cue":"Q1, Median, Q3, SD · S-curves, box plots & comparing","episodes":[{"id":"S4-08","title":"Cumulative Frequency Curves, Quartiles & Percentiles","goal":"Read median (50%), lower quartile (25%), upper quartile (75%), IQR = Q3 - Q1, and 'more than' counts cleanly from an S-curve.","watchOut":"Reading directly off the y-axis for 'more than 60 marks' without subtracting from the total frequency N!","checkIt":"","prereqs":["S2-23"],"unitTitle":"Advanced Statistics","unitId":"S4-U4","levelId":"sec4","strand":"statistics_and_probability","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-09","title":"Box-and-Whisker Plots","goal":"Draw and interpret all five values (Min, Q1, Median, Q3, Max) and remember that each section holds 25% of the data.","watchOut":"Thinking a wider box section contains more people—every quarter always holds 25%, just spread further apart.","checkIt":"","prereqs":["S4-08"],"unitTitle":"Advanced Statistics","unitId":"S4-U4","levelId":"sec4","strand":"statistics_and_probability","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-10","title":"Standard Deviation (Formula & Calculator Check)","goal":"Calculate standard deviation for ungrouped and grouped data using midpoints, and know how adding/multiplying a constant affects mean and SD.","watchOut":"Forgetting the square root at the very end, or using the sample s instead of population σ mode on the calculator.","checkIt":"","prereqs":["S2-23"],"unitTitle":"Advanced Statistics","unitId":"S4-U4","levelId":"sec4","strand":"statistics_and_probability","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-11","title":"Comparing Two Data Sets (Full-Marks Exam Wording)","goal":"Score 2/2 every time by writing one context-linked sentence on average (median/mean) and one on consistency/spread (IQR/SD).","watchOut":"Just copying numbers ('School A has higher mean') without stating what it means in context ('performed better on average' / 'more consistent').","checkIt":"","prereqs":["S4-08","S4-10"],"unitTitle":"Advanced Statistics","unitId":"S4-U4","levelId":"sec4","strand":"statistics_and_probability","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S4-U5","num":"05","title":"Combined Probability","strand":"statistics_and_probability","strandLabel":"Statistics & Probability","cue":"tree diagrams · grids, with & without replacement","episodes":[{"id":"S4-12","title":"Possibility Diagrams (Two Dice, Coins & Grids)","goal":"Map every equally likely pair cleanly on a 2D possibility grid to count sums, products, and differences without missing outcomes.","watchOut":"Treating (2, 5) and (5, 2) as the same outcome when rolling two dice.","checkIt":"","prereqs":["S2-24"],"unitTitle":"Combined Probability","unitId":"S4-U5","levelId":"sec4","strand":"statistics_and_probability","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-13","title":"Probability Tree Diagrams (With & Without Replacement)","goal":"Multiply along branches, add matching final paths, update denominators cleanly when picking without replacement, and use '1 - P(none)' for 'at least one'.","watchOut":"Keeping the denominator the same on the second draw when the question says 'without replacement', or forgetting both orders (RB and BR).","checkIt":"","prereqs":["S4-12"],"unitTitle":"Combined Probability","unitId":"S4-U5","levelId":"sec4","strand":"statistics_and_probability","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-14","title":"Mutually Exclusive vs Independent Events","goal":"Know when to add (OR — mutually exclusive) vs multiply (AND — independent), and use Venn diagrams when two events can happen together.","watchOut":"Mixing up 'mutually exclusive' (cannot happen together) with 'independent' (one does not affect the chance of the other).","checkIt":"","prereqs":["S4-02","S4-13"],"unitTitle":"Combined Probability","unitId":"S4-U5","levelId":"sec4","strand":"statistics_and_probability","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]},{"id":"S4-U6","num":"06","title":"Problems in Real-World Contexts & O-Level Exam Strategy","strand":"number_and_algebra","strandLabel":"Number & Algebra","cue":"Paper 1 & 2 · bills, travel, packaging & pacing","episodes":[{"id":"S4-15","title":"Real-World Paper 2: Bills, Plans & Best-Buy Decisions","goal":"Break down long Paper 2 financial tables (mobile plans, loan options, electricity bills), compare total costs cleanly, and write a justified recommendation.","watchOut":"Forgetting one-time setup fees or GST in one plan, or recommending an option without showing clear numerical comparison.","checkIt":"","prereqs":["S3-09"],"unitTitle":"Problems in Real-World Contexts & O-Level Exam Strategy","unitId":"S4-U6","levelId":"sec4","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-16","title":"Real-World Paper 2: Travel Schedules, Fuel & Speed Models","goal":"Combine timetables, speed-distance conversions, fuel consumption, and exchange rates to evaluate travel choices and state realistic assumptions.","watchOut":"Writing time like 2 h 30 min as 2.3 hours instead of 2.5 hours, or stating a generic assumption unrelated to your calculation.","checkIt":"","prereqs":["S1-13","S3-09"],"unitTitle":"Problems in Real-World Contexts & O-Level Exam Strategy","unitId":"S4-U6","levelId":"sec4","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-17","title":"Real-World Paper 2: Packaging, Containers & Space Design","goal":"Combine mensuration, Pythagoras/trigonometry, and unit conversions (1000 cm³ = 1 litre) to check whether items fit or meet safety/cost targets.","watchOut":"Dividing total box volume by item volume without checking whether whole items actually fit along each side length!","checkIt":"","prereqs":["S2-21","S3-21"],"unitTitle":"Problems in Real-World Contexts & O-Level Exam Strategy","unitId":"S4-U6","levelId":"sec4","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"S4-18","title":"O-Level E-Math Exam Playbook: Paper 1 & Paper 2 Full Marks","goal":"Master the 90-mark / 2 h 15 min pacing for both papers, exact rounding rules (3 s.f., 1 d.p. for angles, 2 d.p. for money), intermediate 5 s.f. precision, and fast sanity checks.","watchOut":"Losing 5–8 silent marks across a paper from premature rounding, missing units, or calculator stuck in Radian mode.","checkIt":"","prereqs":[],"unitTitle":"Problems in Real-World Contexts & O-Level Exam Strategy","unitId":"S4-U6","levelId":"sec4","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}]}]}],"calculator":[{"id":"CALC-01","title":"Calculator Setup: DEG/RAD Mode, Ans & Storing Values (A, B, C)","goal":"Check DEG vs RAD at a glance, store intermediate 5 s.f. answers in A/B/C using STO so you never lose accuracy marks, use Ans cleanly, and avoid (-3)^2 vs -3^2 traps.","watchOut":"Rounding intermediate steps to 3 s.f. and retyping them—store exact values in A, B, C instead!","checkIt":"Verify your top screen shows 'D' for degree trig and 'R' for radian measure before every trig or circular-measure question.","prereqs":[],"unitTitle":"Casio fx-97SG X Shortcuts","unitId":"CALC","levelId":"tips","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"CALC-02","title":"10-Second Answer Checks: Subbing In, STO & Equation Mode","goal":"Verify expansions, factorisations, algebraic fractions, and completing the square by testing x = 1 or storing a test value into X/A; use POLY and SIMUL modes purely to double-check roots after showing full working.","watchOut":"Writing only the calculator POLY answers without showing working (costs all [M1] method marks!), or testing x = 0 alone where errors in x-terms can hide.","checkIt":"Store a solved root in A, type the original equation LHS with A, and confirm it matches RHS to 0.0001.","prereqs":["CALC-01"],"unitTitle":"Casio fx-97SG X Shortcuts","unitId":"CALC","levelId":"tips","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"CALC-03","title":"Statistics Mode (STAT): Checking Mean & Standard Deviation Fast","goal":"Turn Frequency ON, enter ungrouped or grouped midpoints into STAT mode, and read exact x-bar, sum(x), sum(x^2), and population standard deviation (sigma_x) to verify your formula working.","watchOut":"Reading sample standard deviation (s_x) instead of population standard deviation (sigma_x), or forgetting to enter class midpoints for grouped tables.","checkIt":"Always sanity-check that Mean sits comfortably between the smallest and largest data values and Standard Deviation is positive and smaller than the range.","prereqs":["CALC-01","S4-10"],"unitTitle":"Casio fx-97SG X Shortcuts","unitId":"CALC","levelId":"tips","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"CALC-04","title":"Table Mode (TABLE): Error-Free Coordinates for Graph Questions","goal":"Use TABLE mode (Start, End, Step) to generate and double-check every (x, y) pair in Paper 2 curve-plotting tables in 20 seconds without negative-sign errors.","watchOut":"Typing the wrong negative sign or missing brackets in fractional/cubic expressions like 2/x or -x^3.","checkIt":"Spot-check one easy point like x = 0 or x = 1 mentally against your TABLE output to be sure you typed the equation right.","prereqs":["CALC-01","S3-12"],"unitTitle":"Casio fx-97SG X Shortcuts","unitId":"CALC","levelId":"tips","strand":"number_and_algebra","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}],"crossovers":[{"id":"XOVER-01","title":"Paper 2 Crossover: Geometry Shapes & Forming Quadratic Equations","goal":"Connect Pythagoras, similar triangles, or trapezium/border areas to 'Show that ax^2 + bx + c = 0', solve cleanly, and reject impossible negative lengths.","watchOut":"Accepting a positive x-value that still makes a side length like (5 - 2x) negative!","checkIt":"Substitute your chosen x back into EVERY side length and check all lengths are positive and give the stated area.","prereqs":["S2-18","S2-19","S3-02"],"unitTitle":"Paper 2 Mixed-Topic Questions","unitId":"XOVER","levelId":"tips","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"XOVER-02","title":"Paper 2 Crossover: Circle Properties + Trig + Shaded Segments","goal":"Unlock hidden right angles (tangent perpendicular to radius, angle in semicircle), switch smoothly between Cosine/Sine Rule and radians, and compute shaded perimeter and area.","watchOut":"Forgetting to switch the calculator between DEG and RAD mid-question, or missing a straight edge in a shaded perimeter.","checkIt":"Verify shaded segment area is smaller than sector area, and trace the shaded boundary with your finger to count every edge.","prereqs":["S3-17","S3-21","S3-25"],"unitTitle":"Paper 2 Mixed-Topic Questions","unitId":"XOVER","levelId":"tips","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"XOVER-03","title":"Paper 2 Crossover: Vectors, Ratios & Triangle Area Ratios","goal":"Read parallel vectors from scalar multiples, prove collinearity cleanly, and decide instantly between similar-triangle (l1/l2)^2 vs shared-height (b1/b2) area ratios.","watchOut":"Squaring the base ratio when two triangles share the same vertex/height but are NOT similar.","checkIt":"Ask: 'Are these two triangles exact scaled copies (similar) or do they just share a height?' before picking squared vs linear ratio.","prereqs":["S3-22","S4-07"],"unitTitle":"Paper 2 Mixed-Topic Questions","unitId":"XOVER","levelId":"tips","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""},{"id":"XOVER-04","title":"Paper 2 Crossover: Coordinate Geometry, Intersections & Areas","goal":"Find line equations, intersect two lines via simultaneous equations, locate a fourth parallelogram vertex using vector/midpoint steps, and compute exact triangle areas.","watchOut":"Plotting coordinates roughly in the wrong quadrant and misreading which side is the horizontal/vertical base.","checkIt":"Do a 5-second rough coordinate sketch to confirm your intersection point sits in the right quadrant and your parallel gradients match.","prereqs":["S2-02","S3-11"],"unitTitle":"Paper 2 Mixed-Topic Questions","unitId":"XOVER","levelId":"tips","strand":"geometry_and_measurement","available":false,"worksheetUrl":"","solutionsUrl":"","videoUrl":""}],"diagnostics":[{"id":"DIAG-S1-MY","level":"Secondary 1","timing":"Mid-Year","title":"Sec 1 Mid-Year Diagnostic","durationMin":25,"totalMarks":30,"episodesMapped":["S1-01","S1-02","S1-03","S1-04","S1-05","S1-06","S1-07","S1-08","S1-09","S1-10","S1-11","S1-12","S1-13","S1-14"],"available":false},{"id":"DIAG-S1-EOY","level":"Secondary 1","timing":"End-of-Year","title":"Sec 1 End-of-Year Diagnostic","durationMin":30,"totalMarks":35,"episodesMapped":["S1-02","S1-03","S1-05","S1-07","S1-09","S1-13","S1-15","S1-16","S1-17","S1-18","S1-19","S1-20","S1-21","S1-22","S1-23","S1-24"],"available":false},{"id":"DIAG-S2-MY","level":"Secondary 2","timing":"Mid-Year","title":"Sec 2 Mid-Year Diagnostic","durationMin":25,"totalMarks":30,"episodesMapped":["S2-01","S2-02","S2-03","S2-04","S2-05","S2-06","S2-07","S2-08","S2-09","S2-10","S2-11","S2-12","S2-13","S2-14"],"available":false},{"id":"DIAG-S2-EOY","level":"Secondary 2","timing":"End-of-Year","title":"Sec 2 End-of-Year Diagnostic","durationMin":30,"totalMarks":35,"episodesMapped":["S2-02","S2-05","S2-06","S2-07","S2-09","S2-10","S2-13","S2-14","S2-15","S2-16","S2-17","S2-18","S2-19","S2-20","S2-21","S2-23","S2-24"],"available":false},{"id":"DIAG-S3-MY","level":"Secondary 3","timing":"Mid-Year","title":"Sec 3 Mid-Year Diagnostic","durationMin":30,"totalMarks":30,"episodesMapped":["S3-01","S3-02","S3-03","S3-04","S3-05","S3-06","S3-07","S3-08","S3-09","S3-10","S3-11","CALC-01","CALC-02"],"available":false},{"id":"DIAG-S3-EOY","level":"Secondary 3","timing":"End-of-Year","title":"Sec 3 End-of-Year Diagnostic","durationMin":35,"totalMarks":40,"episodesMapped":["S3-01","S3-03","S3-06","S3-07","S3-08","S3-10","S3-13","S3-14","S3-15","S3-16","S3-17","S3-18","S3-19","S3-21","S3-22","S3-23","S3-24","S3-25"],"available":false},{"id":"DIAG-S4-MY","level":"Secondary 4","timing":"Mid-Year / Prelim Prep","title":"Sec 4 Upper-Sec Diagnostic (Sets, Matrices, Vectors, Stats & Probability)","durationMin":30,"totalMarks":35,"episodesMapped":["S4-01","S4-02","S4-03","S4-04","S4-05","S4-06","S4-07","S4-08","S4-09","S4-10","S4-11","S4-12","S4-13","S4-14","CALC-03"],"available":false},{"id":"DIAG-S4-OLEVEL","level":"Secondary 4","timing":"O-Level Readiness","title":"Full O-Level Readiness Diagnostic (Sec 1–4 High-Yield Synthesis)","durationMin":45,"totalMarks":50,"episodesMapped":["S1-02","S1-16","S2-09","S2-14","S2-16","S3-01","S3-06","S3-08","S3-17","S3-21","S3-25","S4-02","S4-04","S4-07","S4-08","S4-10","S4-13","S4-15","XOVER-01","XOVER-02","XOVER-03","S4-18"],"available":false}],"examGuides":{"mustMemorise":["Special algebraic identities:  (a ± b)² = a² ± 2ab + b²  and  a² − b² = (a + b)(a − b)","Completing the square a(x − h)² + k:  turning point (h, k) and line of symmetry x = h","All Laws of Indices:  positive, zero (a⁰ = 1), negative (a⁻ⁿ = 1/aⁿ), and fractional (aᵐ⁄ⁿ = (ⁿ√a)ᵐ)","Coordinate geometry:  gradient m = (y₂ − y₁)/(x₂ − x₁),  distance √((x₂ − x₁)² + (y₂ − y₁)²),  and  y = mx + c","Map scale area ratio (1 : n²) and similar solids ratios (l₁/l₂)² for area and (l₁/l₂)³ for volume","Area of trapezium = ½(a + b)h,  circle circumference 2πr,  and circle area πr²","SOH CAH TOA, Pythagoras' Theorem, and obtuse trig signs:  sin(180° − θ) = sin θ,  cos(180° − θ) = −cos θ","Radian conversions (π rad = 180°),  arc length s = rθ,  and sector area A = ½r²θ","All Circle Property rules AND their exact short exam reasons (chords, tangents, semicircle, centre, same segment, cyclic quadrilateral)","Position vector shortcut AB = OB − OA,  magnitude √(x² + y²),  and 2-part collinearity proof","Polygon angle sums:  interior = (n − 2) × 180°,  exterior sum = 360°","Matrix multiplication compatibility (m × n)(n × p) → (m × p) and Row-by-Column rule","Probability complement shortcut:  P(at least one) = 1 − P(none)","Default O-Level rounding:  3 s.f. (general),  1 d.p. (angles in degrees),  2 d.p. (money) — keep 5 s.f. in intermediate working"],"onFormulaSheet":["Compound interest:  A = P(1 + r/100)ⁿ","Quadratic equation roots:  x = (−b ± √(b² − 4ac)) / (2a)","Curved surface area of cone = πrl;  Surface area of sphere = 4πr²","Volume of cone = ⅓πr²h;  Volume of pyramid = ⅓ × base area × h;  Volume of sphere = ⁴⁄₃πr³","Area of any triangle = ½ab sin C","Sine Rule (a/sin A = b/sin B = c/sin C) & Cosine Rule (a² = b² + c² − 2bc cos A)","Mean and Standard Deviation formulae (ungrouped & grouped)"],"commandWords":[{"word":"State / Write down","meaning":"1 mark, direct reading — no long working needed."},{"word":"Hence","meaning":"You MUST use your result from the previous part; a different method can score 0."},{"word":"Hence, or otherwise","meaning":"Using the previous part is fastest, though any valid method earns full marks."},{"word":"Show that","meaning":"Work step by step from the given facts to arrive at the exact printed expression — never start by assuming it."},{"word":"Explain why","meaning":"Write 1–2 crisp sentences linking an exact math fact (e.g. (x − 2)² ≥ 0 or higher median) directly to the question's context."}]}}</script>
   <script>
     (function () {
       const DATA = JSON.parse(document.getElementById("clarihop-data").textContent);
-      const STORE_KEY = "clarihop_pref_v1";
+      const STORE_KEY = "clarihop_pref_v2";
+      const DONE_KEY = "clarihop_done_v1";
 
-      function loadPref() {
+      // Build fast global episode & unit lookup across all levels + calculator + crossovers
+      const EP_INDEX = {};
+      const ALL_EPS = [];
+      DATA.levels.forEach(l => {
+        l.units.forEach(u => {
+          u.episodes.forEach(ep => {
+            const entry = { ...ep, levelShort: l.short, unitCue: u.cue };
+            EP_INDEX[ep.id] = entry;
+            ALL_EPS.push(entry);
+          });
+        });
+      });
+      [...DATA.calculator, ...DATA.crossovers].forEach(ep => {
+        const entry = { ...ep, levelShort: "Exam Tips", unitCue: "" };
+        EP_INDEX[ep.id] = entry;
+        ALL_EPS.push(entry);
+      });
+
+      const TOTAL_LIVE = ALL_EPS.filter(e => e.available).length;
+
+      function loadJson(key, fallback) {
         try {
-          const raw = localStorage.getItem(STORE_KEY);
+          const raw = localStorage.getItem(key);
           if (raw) return JSON.parse(raw);
         } catch (_) {}
-        return { level: "sec3", tab: "topics" };
+        return fallback;
       }
 
-      const state = loadPref();
+      const state = Object.assign({ level: "sec3", tab: "topics", readyOnly: false }, loadJson(STORE_KEY, {}));
       if (state.tab !== "topics" && state.tab !== "tips") state.tab = "topics";
+      const doneMap = loadJson(DONE_KEY, {});
+
+      // Auto-open units that already have live lessons so students see them immediately
+      const defaultOpenUnits = {};
+      DATA.levels.forEach(l => {
+        l.units.forEach(u => {
+          if (u.episodes.some(e => e.available)) defaultOpenUnits[u.id] = true;
+        });
+      });
 
       const ui = {
-        openUnits: {},
+        openUnits: defaultOpenUnits,
         openEps: {},
+        openTipsSec: { calc: false, xover: false, diag: false },
+        query: "",
       };
 
       function savePref() {
@@ -711,8 +976,13 @@
           localStorage.setItem(STORE_KEY, JSON.stringify({
             level: state.level,
             tab: state.tab,
+            readyOnly: state.readyOnly,
           }));
         } catch (_) {}
+      }
+
+      function saveDone() {
+        try { localStorage.setItem(DONE_KEY, JSON.stringify(doneMap)); } catch (_) {}
       }
 
       function esc(str) {
@@ -723,14 +993,73 @@
           .replace(/"/g, "&quot;");
       }
 
+      function setHash(h) {
+        if (!h) return;
+        const next = "#" + h.replace(/^#/, "");
+        if (window.location.hash !== next) {
+          history.replaceState(null, "", next);
+        }
+      }
+
+      function applyHash(scrollToEp) {
+        const raw = (window.location.hash || "").replace(/^#/, "").trim();
+        if (!raw) return;
+        const lower = raw.toLowerCase();
+        if (lower === "tips") {
+          state.tab = "tips";
+          return;
+        }
+        if (lower === "topics") {
+          state.tab = "topics";
+          return;
+        }
+        if (DATA.levels.some(l => l.id === lower)) {
+          state.tab = "topics";
+          state.level = lower;
+          return;
+        }
+        const up = raw.toUpperCase();
+        if (EP_INDEX[up]) {
+          const ep = EP_INDEX[up];
+          ui.query = "";
+          if (ep.levelId === "tips") {
+            state.tab = "tips";
+            if (ep.unitId === "CALC") ui.openTipsSec.calc = true;
+            if (ep.unitId === "XOVER") ui.openTipsSec.xover = true;
+          } else {
+            state.tab = "topics";
+            state.level = ep.levelId;
+            state.readyOnly = false;
+            ui.openUnits[ep.unitId] = true;
+          }
+          ui.openEps[up] = true;
+          if (scrollToEp) {
+            requestAnimationFrame(() => {
+              const el = document.getElementById("ep-" + up);
+              if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+            });
+          }
+        }
+      }
+
       function renderSubjectMenus() {
+        const activeSubs = DATA.subjects.filter(s => s.active);
+        const upcomingSubs = DATA.subjects.filter(s => !s.active);
         document.querySelectorAll("[data-subject-menu]").forEach(menu => {
-          menu.innerHTML = DATA.subjects.map(s => `
-            <button type="button" class="subject-opt ${s.active ? "active" : "soon"}" ${s.active ? "" : "disabled"} role="menuitem">
-              <span>${esc(s.short)}</span>
-              <span class="subject-tag">${s.active ? "Active" : "Coming soon"}</span>
-            </button>
-          `).join("");
+          menu.innerHTML =
+            activeSubs.map(s => `
+              <button type="button" class="subject-opt active" role="menuitem">
+                <span>${esc(s.full)}</span>
+                <span class="subject-tag">Active</span>
+              </button>
+            `).join("") +
+            `<div class="subject-group-lbl">Upcoming Subjects</div>` +
+            upcomingSubs.map(s => `
+              <div class="subject-opt soon" aria-disabled="true">
+                <span>${esc(s.short)}</span>
+                <span class="subject-tag">Planned</span>
+              </div>
+            `).join("");
         });
       }
 
@@ -759,30 +1088,59 @@
         });
       }
 
-      function renderEpisodeRow(ep) {
+      function renderPrereqs(prereqIds) {
+        if (!prereqIds || !prereqIds.length) return "";
+        const chips = prereqIds.map(pid => {
+          const target = EP_INDEX[pid];
+          if (!target) return "";
+          const cls = target.available ? "live" : "planned";
+          const dot = target.available ? `<span class="dot"></span>` : "";
+          return `<button type="button" class="prereq-chip ${cls}" data-jump-ep="${esc(pid)}" title="Jump to ${esc(pid)}">${dot}${esc(pid)} · ${esc(target.title)}</button>`;
+        }).filter(Boolean).join("");
+        if (!chips) return "";
+        return `
+          <div style="margin-top:8px;">
+            <span class="detail-label">Warm-up prerequisites</span>
+            <div class="prereq-row">${chips}</div>
+          </div>
+        `;
+      }
+
+      function renderEpisodeRow(ep, showUnitContext) {
         const expanded = !!ui.openEps[ep.id];
+        const isDone = !!doneMap[ep.id];
+        const statusHtml = isDone
+          ? `<span class="ep-status done">✓ Done</span>`
+          : `<span class="ep-status">${ep.available ? "Ready" : "Planned"}</span>`;
+
         const actionsHtml = ep.available
-          ? `<div class="ep-actions">
+          ? `<div class="pack-meta">6-page printable PDF · 50 marks · Video lesson</div>
+             <div class="ep-actions">
               <a class="btn pine" href="${esc(ep.worksheetUrl)}" target="_blank" rel="noopener">Worksheet PDF</a>
               <a class="btn paper" href="${esc(ep.solutionsUrl)}" target="_blank" rel="noopener">Worked Solutions</a>
               ${ep.videoUrl ? `<a class="btn watch" href="${esc(ep.videoUrl)}" target="_blank" rel="noopener">Watch Lesson →</a>` : ""}
+              <button type="button" class="btn done-btn ${isDone ? "is-done" : ""}" data-toggle-done="${esc(ep.id)}" aria-pressed="${isDone}">${isDone ? "✓ Completed" : "Mark done"}</button>
             </div>`
-          : `<p class="soon-note">Companion worksheet &amp; video lesson coming soon.</p>`;
+          : `<p class="soon-note">Companion worksheet and video lesson are in production.</p>`;
 
         return `
-          <div class="ep-item ${ep.available ? "available" : ""}">
+          <div id="ep-${esc(ep.id)}" class="ep-item ${ep.available ? "available" : ""} ${expanded ? "expanded" : ""}">
             <button type="button" class="ep-trigger" data-toggle-ep="${esc(ep.id)}" aria-expanded="${expanded}">
               <span class="ep-left">
                 <span class="ep-code">${esc(ep.id)}</span>
-                <span class="ep-title">${esc(ep.title)}</span>
+                <span class="ep-title">
+                  ${esc(ep.title)}
+                  ${showUnitContext ? `<span class="ep-sub-unit">${esc(ep.levelShort)} · ${esc(ep.unitTitle)}</span>` : ""}
+                </span>
               </span>
-              <span class="ep-status">${ep.available ? "Available" : "Coming soon"}</span>
+              ${statusHtml}
             </button>
             ${expanded ? `
               <div class="ep-detail">
                 <p><span class="detail-label">What you'll learn</span>${esc(ep.goal)}</p>
                 ${ep.watchOut ? `<p><span class="detail-label warn">Watch out for</span>${esc(ep.watchOut)}</p>` : ""}
                 ${ep.checkIt ? `<p><span class="detail-label">Quick check</span>${esc(ep.checkIt)}</p>` : ""}
+                ${renderPrereqs(ep.prereqs)}
                 ${actionsHtml}
               </div>
             ` : ""}
@@ -790,24 +1148,96 @@
         `;
       }
 
+      function renderSearchResults(q) {
+        const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+        let matches = ALL_EPS.filter(ep => {
+          const hay = (ep.id + " " + ep.title + " " + ep.unitTitle + " " + ep.unitCue + " " + ep.goal + " " + ep.watchOut + " " + ep.levelShort).toLowerCase();
+          return terms.every(t => hay.includes(t));
+        });
+        if (state.readyOnly) matches = matches.filter(e => e.available);
+        // Sort ready lessons first so students find usable PDFs immediately
+        matches.sort((a, b) => Number(b.available) - Number(a.available));
+
+        if (!matches.length) {
+          return `
+            <div class="search-meta" aria-live="polite">
+              <span>No matching lessons for “${esc(q)}”.</span>
+              ${state.readyOnly ? `<button type="button" data-toggle-ready style="color:var(--pine);font-weight:700;">Include planned topics</button>` : ""}
+            </div>
+          `;
+        }
+        return `
+          <div class="search-meta" aria-live="polite">
+            <span>${matches.length} matching ${matches.length === 1 ? "lesson" : "lessons"} across Sec 1–4</span>
+            <button type="button" class="filter-pill ${state.readyOnly ? "active" : ""}" style="margin:0;" data-toggle-ready aria-pressed="${state.readyOnly}">Ready only</button>
+          </div>
+          <div class="ep-list flat">${matches.map(ep => renderEpisodeRow(ep, true)).join("")}</div>
+        `;
+      }
+
       function renderTopicsView() {
         const lvl = DATA.levels.find(l => l.id === state.level) || DATA.levels[2];
         const liveEps = lvl.units.flatMap(u => u.episodes).filter(e => e.available);
+        const doneLiveCount = liveEps.filter(e => doneMap[e.id]).length;
+        const latestEp = liveEps.length ? liveEps[liveEps.length - 1] : null;
+        const q = ui.query.trim();
 
-        const featuredHtml = liveEps.map(ep => `
-          <section class="live-card" aria-label="Available lesson">
-            <div class="live-kicker"><span class="dot"></span> ${esc(ep.id)} · Available Now</div>
-            <h2 class="live-title">${esc(ep.title)}</h2>
+        const searchHtml = `
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="topicSearch"
+              class="search-input"
+              type="search"
+              value="${esc(ui.query)}"
+              placeholder="Search any topic across Sec 1–4 (e.g. indices, turning point, bearings)…"
+              aria-label="Search topics across Secondary 1 to 4"
+              autocomplete="off"
+            />
+            ${ui.query ? `<button type="button" class="search-clear" data-clear-search aria-label="Clear search">×</button>` : ""}
+          </div>
+        `;
+
+        if (q) {
+          return `
+            <h1 class="page-title">O-Level Elementary Mathematics</h1>
+            ${searchHtml}
+            ${renderSearchResults(q)}
+          `;
+        }
+
+        const latestHtml = latestEp ? `
+          <section class="latest-bar" aria-label="Latest available lesson">
+            <div class="latest-top">
+              <span class="live-kicker"><span class="dot"></span> Latest · ${esc(latestEp.id)}</span>
+              <span class="progress-pill"><strong>${liveEps.length}</strong> ready in ${esc(lvl.short)} · <strong>${doneLiveCount}</strong> done</span>
+            </div>
+            <h2 class="latest-title">${esc(latestEp.title)}</h2>
             <div class="btn-row">
-              <a class="btn pine" href="${esc(ep.worksheetUrl)}" target="_blank" rel="noopener">Worksheet PDF</a>
-              <a class="btn paper" href="${esc(ep.solutionsUrl)}" target="_blank" rel="noopener">Worked Solutions</a>
-              ${ep.videoUrl ? `<a class="btn watch" href="${esc(ep.videoUrl)}" target="_blank" rel="noopener">Watch Lesson →</a>` : ""}
+              <a class="btn pine" href="${esc(latestEp.worksheetUrl)}" target="_blank" rel="noopener">Worksheet PDF</a>
+              <a class="btn paper" href="${esc(latestEp.solutionsUrl)}" target="_blank" rel="noopener">Worked Solutions</a>
+              ${latestEp.videoUrl ? `<a class="btn watch" href="${esc(latestEp.videoUrl)}" target="_blank" rel="noopener">Watch Lesson →</a>` : ""}
             </div>
           </section>
-        `).join("");
+        ` : `
+          <div class="planned-note">
+            <span>${esc(lvl.name)} lessons are on the roadmap (${lvl.units.reduce((s, u) => s + u.episodes.length, 0)} lessons planned).</span>
+            <button type="button" data-level="sec3">Jump to ${TOTAL_LIVE} live Sec 3 lessons →</button>
+          </div>
+        `;
 
-        const chaptersHtml = lvl.units.map(u => {
+        const visibleUnits = state.readyOnly
+          ? lvl.units.filter(u => u.episodes.some(e => e.available))
+          : lvl.units;
+
+        const chaptersHtml = visibleUnits.length ? visibleUnits.map(u => {
           const isOpen = !!ui.openUnits[u.id];
+          const unitLive = u.episodes.filter(e => e.available).length;
+          const unitTotal = u.episodes.length;
+          const badgeHtml = unitLive > 0
+            ? `<span class="unit-badge live">${unitLive}/${unitTotal} ready</span>`
+            : `<span class="unit-badge planned">${unitTotal} planned</span>`;
+          const epsToShow = state.readyOnly ? u.episodes.filter(e => e.available) : u.episodes;
           return `
             <section class="unit-block">
               <button type="button" class="unit-trigger" data-toggle-unit="${esc(u.id)}" aria-expanded="${isOpen}">
@@ -818,35 +1248,94 @@
                     ${u.cue ? `<span class="unit-cue">${esc(u.cue)}</span>` : ""}
                   </span>
                 </div>
-                <span class="unit-plus" aria-hidden="true">${isOpen ? "−" : "+"}</span>
+                <span class="unit-right">
+                  ${badgeHtml}
+                  <span class="unit-plus" aria-hidden="true">${isOpen ? "−" : "+"}</span>
+                </span>
               </button>
-              ${isOpen ? `<div class="ep-list">${u.episodes.map(renderEpisodeRow).join("")}</div>` : ""}
+              ${isOpen ? `<div class="ep-list">${epsToShow.map(ep => renderEpisodeRow(ep, false)).join("")}</div>` : ""}
             </section>
           `;
-        }).join("");
+        }).join("") : `
+          <div class="planned-note">
+            <span>No published lessons in ${esc(lvl.short)} yet.</span>
+            <button type="button" data-toggle-ready>Show all planned chapters</button>
+          </div>
+        `;
 
         return `
           <h1 class="page-title">O-Level Elementary Mathematics</h1>
+          ${searchHtml}
           <div class="year-bar-wrap">
             <div class="year-rail" role="tablist" aria-label="Secondary level">
-              ${DATA.levels.map(l => `
-                <button type="button" role="tab" data-level="${esc(l.id)}" class="${state.level === l.id ? "active" : ""}">${esc(l.short)}</button>
-              `).join("")}
+              ${DATA.levels.map(l => {
+                const cnt = l.units.flatMap(u => u.episodes).filter(e => e.available).length;
+                return `
+                  <button type="button" role="tab" data-level="${esc(l.id)}" class="${state.level === l.id ? "active" : ""}">
+                    <span>${esc(l.short)}</span>
+                    ${cnt > 0 ? `<span class="yr-badge">${cnt}</span>` : ""}
+                  </button>
+                `;
+              }).join("")}
             </div>
+            ${liveEps.length > 0 ? `<button type="button" class="filter-pill ${state.readyOnly ? "active" : ""}" data-toggle-ready aria-pressed="${state.readyOnly}">Ready only</button>` : ""}
           </div>
-          ${featuredHtml}
+          ${latestHtml}
           <div class="chapters">${chaptersHtml}</div>
+        `;
+      }
+
+      function renderCollapsibleTipsSection(key, num, title, cue, countText, isLive, bodyHtml) {
+        const isOpen = !!ui.openTipsSec[key];
+        return `
+          <section class="unit-block">
+            <button type="button" class="unit-trigger" data-toggle-tips="${esc(key)}" aria-expanded="${isOpen}">
+              <div class="unit-left">
+                <span class="unit-num">${esc(num)}</span>
+                <span class="unit-text">
+                  <span class="unit-name">${esc(title)}</span>
+                  <span class="unit-cue">${esc(cue)}</span>
+                </span>
+              </div>
+              <span class="unit-right">
+                <span class="unit-badge ${isLive ? "live" : "planned"}">${esc(countText)}</span>
+                <span class="unit-plus" aria-hidden="true">${isOpen ? "−" : "+"}</span>
+              </span>
+            </button>
+            ${isOpen ? `<div class="ep-list">${bodyHtml}</div>` : ""}
+          </section>
         `;
       }
 
       function renderExamTipsView() {
         const memList = DATA.examGuides.mustMemorise || [];
+        const calcLive = DATA.calculator.filter(e => e.available).length;
+        const xoverLive = DATA.crossovers.filter(e => e.available).length;
+        const diagLive = (DATA.diagnostics || []).filter(d => d.available).length;
+
+        const diagHtml = (DATA.diagnostics || []).map(d => `
+          <div class="diag-item">
+            <div class="diag-top">
+              <span class="diag-title">${esc(d.title)}</span>
+              <span class="diag-meta">${esc(d.durationMin)} min · ${esc(d.totalMarks)} marks · ${d.available ? "Ready" : "Planned"}</span>
+            </div>
+            <div class="prereq-row" style="margin-top:6px;">
+              ${d.episodesMapped.slice(0, 8).map(cid => {
+                const ep = EP_INDEX[cid];
+                const cls = ep && ep.available ? "live" : "planned";
+                return `<button type="button" class="prereq-chip ${cls}" data-jump-ep="${esc(cid)}">${esc(cid)}</button>`;
+              }).join("")}
+              ${d.episodesMapped.length > 8 ? `<span class="diag-meta">+${d.episodesMapped.length - 8} more</span>` : ""}
+            </div>
+          </div>
+        `).join("");
+
         return `
           <h1 class="page-title">Exam Tips &amp; Reference</h1>
 
           <section class="tips-group">
             <h2 class="tips-h2">Must Memorise vs. On the Formula Sheet</h2>
-            <p class="tips-sub">These rules are not printed in the exam booklet — commit them to memory.</p>
+            <p class="tips-sub">These rules are not printed in the exam booklet — commit them to memory cold.</p>
             <ul class="plain-list">
               ${memList.map(rule => `<li>${esc(rule)}</li>`).join("")}
             </ul>
@@ -855,22 +1344,6 @@
               <ul>
                 ${(DATA.examGuides.onFormulaSheet || []).map(f => `<li>${esc(f)}</li>`).join("")}
               </ul>
-            </div>
-          </section>
-
-          <section class="tips-group">
-            <h2 class="tips-h2">Casio fx-97SG X Calculator Shortcuts</h2>
-            <p class="tips-sub">10-second answer checks, memory slots (A, B, C), and DEG/RAD mode safety.</p>
-            <div class="ep-list" style="padding-left:0;">
-              ${DATA.calculator.map(renderEpisodeRow).join("")}
-            </div>
-          </section>
-
-          <section class="tips-group">
-            <h2 class="tips-h2">Paper 2 Mixed-Topic Questions</h2>
-            <p class="tips-sub">How O-Level Paper 2 combines 2–3 chapters inside one structured question.</p>
-            <div class="ep-list" style="padding-left:0;">
-              ${DATA.crossovers.map(renderEpisodeRow).join("")}
             </div>
           </section>
 
@@ -886,44 +1359,140 @@
               `).join("")}
             </div>
           </section>
+
+          <section class="tips-group">
+            <h2 class="tips-h2">Calculator, Paper 2 Crossovers &amp; Diagnostics</h2>
+            <p class="tips-sub">Additional toolkits and concept-mapped exam checks as they release.</p>
+            <div class="chapters" style="border-top:1px solid var(--rule);">
+              ${renderCollapsibleTipsSection(
+                "calc", "01",
+                "Casio fx-97SG X Calculator Shortcuts",
+                "10-second answer checks, memory slots (A, B, C), STAT & TABLE modes",
+                calcLive ? `${calcLive}/${DATA.calculator.length} ready` : `${DATA.calculator.length} planned`,
+                calcLive > 0,
+                DATA.calculator.map(ep => renderEpisodeRow(ep, false)).join("")
+              )}
+              ${renderCollapsibleTipsSection(
+                "xover", "02",
+                "Paper 2 Mixed-Topic Questions",
+                "How O-Level Paper 2 combines 2–3 chapters inside one structured question",
+                xoverLive ? `${xoverLive}/${DATA.crossovers.length} ready` : `${DATA.crossovers.length} planned`,
+                xoverLive > 0,
+                DATA.crossovers.map(ep => renderEpisodeRow(ep, false)).join("")
+              )}
+              ${renderCollapsibleTipsSection(
+                "diag", "03",
+                "Mid-Year & End-of-Year Diagnostics",
+                "Concept-mapped 25–45 min self-checks linked 1-to-1 to clarihop lessons",
+                diagLive ? `${diagLive}/${DATA.diagnostics.length} ready` : `${DATA.diagnostics.length} planned`,
+                diagLive > 0,
+                diagHtml
+              )}
+            </div>
+          </section>
         `;
       }
 
-      function render() {
+      function render(restoreSelector) {
         syncNavTabs();
         const root = document.getElementById("viewRoot");
         root.innerHTML = state.tab === "tips" ? renderExamTipsView() : renderTopicsView();
+        if (restoreSelector) {
+          const el = document.querySelector(restoreSelector);
+          if (el) el.focus({ preventScroll: true });
+        }
       }
 
+      document.addEventListener("input", e => {
+        if (e.target && e.target.id === "topicSearch") {
+          ui.query = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const inp = document.getElementById("topicSearch");
+          if (inp) {
+            inp.focus();
+            try { inp.setSelectionRange(pos, pos); } catch (_) {}
+          }
+        }
+      });
+
       document.addEventListener("click", e => {
+        const clearBtn = e.target.closest("[data-clear-search]");
+        if (clearBtn) {
+          ui.query = "";
+          render("#topicSearch");
+          return;
+        }
+        const readyBtn = e.target.closest("[data-toggle-ready]");
+        if (readyBtn) {
+          state.readyOnly = !state.readyOnly;
+          savePref();
+          render("[data-toggle-ready]");
+          return;
+        }
+        const jumpBtn = e.target.closest("[data-jump-ep]");
+        if (jumpBtn) {
+          const cid = jumpBtn.dataset.jumpEp;
+          setHash(cid);
+          applyHash(true);
+          savePref();
+          render(`[data-toggle-ep="${cid}"]`);
+          return;
+        }
+        const doneBtn = e.target.closest("[data-toggle-done]");
+        if (doneBtn) {
+          const cid = doneBtn.dataset.toggleDone;
+          if (doneMap[cid]) delete doneMap[cid];
+          else doneMap[cid] = true;
+          saveDone();
+          render(`[data-toggle-done="${cid}"]`);
+          return;
+        }
         const tabBtn = e.target.closest("[data-tab]");
         if (tabBtn) {
           state.tab = tabBtn.dataset.tab;
           savePref();
+          setHash(state.tab);
           render();
           return;
         }
         const lvlBtn = e.target.closest("[data-level]");
         if (lvlBtn) {
+          state.tab = "topics";
           state.level = lvlBtn.dataset.level;
+          ui.query = "";
           savePref();
-          render();
+          setHash(state.level);
+          render(`[data-level="${state.level}"]`);
           return;
         }
         const unitBtn = e.target.closest("[data-toggle-unit]");
         if (unitBtn) {
           const uid = unitBtn.dataset.toggleUnit;
           ui.openUnits[uid] = !ui.openUnits[uid];
-          render();
+          render(`[data-toggle-unit="${uid}"]`);
+          return;
+        }
+        const tipsBtn = e.target.closest("[data-toggle-tips]");
+        if (tipsBtn) {
+          const key = tipsBtn.dataset.toggleTips;
+          ui.openTipsSec[key] = !ui.openTipsSec[key];
+          render(`[data-toggle-tips="${key}"]`);
           return;
         }
         const epBtn = e.target.closest("[data-toggle-ep]");
         if (epBtn) {
           const eid = epBtn.dataset.toggleEp;
           ui.openEps[eid] = !ui.openEps[eid];
-          render();
+          if (ui.openEps[eid]) setHash(eid);
+          render(`[data-toggle-ep="${eid}"]`);
           return;
         }
+      });
+
+      window.addEventListener("hashchange", () => {
+        applyHash(true);
+        render();
       });
 
       ["brandHome", "wordmarkHome"].forEach(id => {
@@ -931,12 +1500,15 @@
         if (el) el.addEventListener("click", e => {
           e.preventDefault();
           state.tab = "topics";
+          ui.query = "";
           savePref();
+          setHash("topics");
           render();
         });
       });
 
       renderSubjectMenus();
+      applyHash(true);
       render();
     })();
   </script>
