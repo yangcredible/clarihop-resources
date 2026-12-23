@@ -1,14 +1,5 @@
 [
   {
-    "curriculum_id": "S3-08",
-    "level": "Secondary 3",
-    "title": "Simple vs Compound Interest (Yearly & Monthly)",
-    "learning_goal": "Apply I = PRT/100 and A = P(1 + r/100)^n, adjusting both rate and number of periods when interest compounds half-yearly or monthly.",
-    "folder_slug": "ep08",
-    "worksheet_rel": "emath/ep08/worksheet.pdf",
-    "solutions_rel": "emath/ep08/solutions.pdf"
-  },
-  {
     "curriculum_id": "S3-01",
     "level": "Secondary 3",
     "title": "Completing the Square & Turning Points",
@@ -70,5 +61,14 @@
     "folder_slug": "ep07",
     "worksheet_rel": "emath/ep07/worksheet.pdf",
     "solutions_rel": "emath/ep07/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-08",
+    "level": "Secondary 3",
+    "title": "Simple vs Compound Interest (Yearly & Monthly)",
+    "learning_goal": "Apply I = PRT/100 and A = P(1 + r/100)^n, adjusting both rate and number of periods when interest compounds half-yearly or monthly.",
+    "folder_slug": "ep08",
+    "worksheet_rel": "emath/ep08/worksheet.pdf",
+    "solutions_rel": "emath/ep08/solutions.pdf"
   }
 ]
