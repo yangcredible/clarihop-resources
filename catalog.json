@@ -34,5 +34,14 @@
     "folder_slug": "ep04",
     "worksheet_rel": "emath/ep04/worksheet.pdf",
     "solutions_rel": "emath/ep04/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-05",
+    "level": "Secondary 3",
+    "title": "Laws of Indices: Positive, Zero & Negative Powers",
+    "learning_goal": "Simplify expressions using all index laws cleanly and turn negative powers into positive fractions (always giving answers in positive index form).",
+    "folder_slug": "ep05",
+    "worksheet_rel": "emath/ep05/worksheet.pdf",
+    "solutions_rel": "emath/ep05/solutions.pdf"
   }
 ]
