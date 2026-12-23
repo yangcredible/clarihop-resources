@@ -1,14 +1,5 @@
 [
   {
-    "curriculum_id": "S3-06",
-    "level": "Secondary 3",
-    "title": "Fractional Indices & Solving Index Equations",
-    "learning_goal": "Read a^(m/n) as 'n-th root, then power m', and solve index equations by converting both sides to the same prime base.",
-    "folder_slug": "ep06",
-    "worksheet_rel": "emath/ep06/worksheet.pdf",
-    "solutions_rel": "emath/ep06/solutions.pdf"
-  },
-  {
     "curriculum_id": "S3-07",
     "level": "Secondary 3",
     "title": "Standard Form & Prefixes (Mega, Micro, Nano)",
@@ -70,5 +61,14 @@
     "folder_slug": "ep05",
     "worksheet_rel": "emath/ep05/worksheet.pdf",
     "solutions_rel": "emath/ep05/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-06",
+    "level": "Secondary 3",
+    "title": "Fractional Indices & Solving Index Equations",
+    "learning_goal": "Read a^(m/n) as 'n-th root, then power m', and solve index equations by converting both sides to the same prime base.",
+    "folder_slug": "ep06",
+    "worksheet_rel": "emath/ep06/worksheet.pdf",
+    "solutions_rel": "emath/ep06/solutions.pdf"
   }
 ]
