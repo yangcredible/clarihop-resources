@@ -70,5 +70,14 @@
     "folder_slug": "ep08",
     "worksheet_rel": "emath/ep08/worksheet.pdf",
     "solutions_rel": "emath/ep08/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-09",
+    "level": "Secondary 3",
+    "title": "Hire Purchase, Income Tax & Money Exchange",
+    "learning_goal": "Work out hire-purchase deposits + instalments, progressive Singapore income tax tiers, and two-way currency exchange problems.",
+    "folder_slug": "ep09",
+    "worksheet_rel": "emath/ep09/worksheet.pdf",
+    "solutions_rel": "emath/ep09/solutions.pdf"
   }
 ]
