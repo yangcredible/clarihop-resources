@@ -79,5 +79,14 @@
     "folder_slug": "ep09",
     "worksheet_rel": "emath/ep09/worksheet.pdf",
     "solutions_rel": "emath/ep09/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-10",
+    "level": "Secondary 3",
+    "title": "Coordinate Geometry: Length, Gradient & y = mx + c",
+    "learning_goal": "Find the distance between two points, the gradient between them, and the exact equation of a straight line passing through two points.",
+    "folder_slug": "ep10",
+    "worksheet_rel": "emath/ep10/worksheet.pdf",
+    "solutions_rel": "emath/ep10/solutions.pdf"
   }
 ]
