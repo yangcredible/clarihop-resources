@@ -97,5 +97,14 @@
     "folder_slug": "ep11",
     "worksheet_rel": "emath/ep11/worksheet.pdf",
     "solutions_rel": "emath/ep11/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-12",
+    "level": "Secondary 3",
+    "title": "Recognising Cubic, Reciprocal & Exponential Graphs",
+    "learning_goal": "Match graph shapes instantly for y = ax\u00b3, y = a/x, y = a/x\u00b2, and y = ka^x, and plot smooth curves accurately on graph paper.",
+    "folder_slug": "ep12",
+    "worksheet_rel": "emath/ep12/worksheet.pdf",
+    "solutions_rel": "emath/ep12/solutions.pdf"
   }
 ]
