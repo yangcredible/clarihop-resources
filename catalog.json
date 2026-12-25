@@ -88,5 +88,14 @@
     "folder_slug": "ep10",
     "worksheet_rel": "emath/ep10/worksheet.pdf",
     "solutions_rel": "emath/ep10/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-11",
+    "level": "Secondary 3",
+    "title": "Parallel Lines, Intercepts & Triangle Areas on Graphs",
+    "learning_goal": "Use equal gradients for parallel lines, find x- and y-intercepts cleanly, and calculate areas of triangles and trapeziums on coordinate axes.",
+    "folder_slug": "ep11",
+    "worksheet_rel": "emath/ep11/worksheet.pdf",
+    "solutions_rel": "emath/ep11/solutions.pdf"
   }
 ]
