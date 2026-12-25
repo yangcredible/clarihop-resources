@@ -106,5 +106,14 @@
     "folder_slug": "ep12",
     "worksheet_rel": "emath/ep12/worksheet.pdf",
     "solutions_rel": "emath/ep12/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-13",
+    "level": "Secondary 3",
+    "title": "Drawing Tangents & Adding a Straight Line to Solve Equations",
+    "learning_goal": "Draw a clean tangent to estimate gradient at a point, and rearrange an equation into Curve = Line to read off solutions from the intersection.",
+    "folder_slug": "ep13",
+    "worksheet_rel": "emath/ep13/worksheet.pdf",
+    "solutions_rel": "emath/ep13/solutions.pdf"
   }
 ]
