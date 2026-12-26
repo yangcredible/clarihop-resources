@@ -115,5 +115,14 @@
     "folder_slug": "ep13",
     "worksheet_rel": "emath/ep13/worksheet.pdf",
     "solutions_rel": "emath/ep13/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-14",
+    "level": "Secondary 3",
+    "title": "Speed\u2013Time Graphs: Acceleration & Area Under the Graph",
+    "learning_goal": "Read acceleration/deceleration from the gradient of a speed\u2013time graph, find total distance from the area under the graph, and sketch matching distance\u2013time graphs.",
+    "folder_slug": "ep14",
+    "worksheet_rel": "emath/ep14/worksheet.pdf",
+    "solutions_rel": "emath/ep14/solutions.pdf"
   }
 ]
