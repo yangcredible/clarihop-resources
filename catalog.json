@@ -133,5 +133,14 @@
     "folder_slug": "ep15",
     "worksheet_rel": "emath/ep15/worksheet.pdf",
     "solutions_rel": "emath/ep15/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-16",
+    "level": "Secondary 3",
+    "title": "The Sine Rule (Pairs Across a Triangle)",
+    "learning_goal": "Spot an opposite angle-side pair, put the unknown on top, and check whether an obtuse angle (180\u00b0 - \u03b8) is needed.",
+    "folder_slug": "ep16",
+    "worksheet_rel": "emath/ep16/worksheet.pdf",
+    "solutions_rel": "emath/ep16/solutions.pdf"
   }
 ]
