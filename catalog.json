@@ -124,5 +124,14 @@
     "folder_slug": "ep14",
     "worksheet_rel": "emath/ep14/worksheet.pdf",
     "solutions_rel": "emath/ep14/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-15",
+    "level": "Secondary 3",
+    "title": "Obtuse Angles & Area of Any Triangle (\u00bdab sin C)",
+    "learning_goal": "Use sin(180\u00b0 - \u03b8) = sin \u03b8 and cos(180\u00b0 - \u03b8) = -cos \u03b8 without a calculator, and find areas with \u00bdab sin C (included angle!).",
+    "folder_slug": "ep15",
+    "worksheet_rel": "emath/ep15/worksheet.pdf",
+    "solutions_rel": "emath/ep15/solutions.pdf"
   }
 ]
