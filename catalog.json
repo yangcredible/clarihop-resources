@@ -142,5 +142,14 @@
     "folder_slug": "ep16",
     "worksheet_rel": "emath/ep16/worksheet.pdf",
     "solutions_rel": "emath/ep16/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-17",
+    "level": "Secondary 3",
+    "title": "The Cosine Rule (Two Sides & Included Angle, or All Three Sides)",
+    "learning_goal": "Use a\u00b2 = b\u00b2 + c\u00b2 - 2bc cos A to find a side or rearrange cleanly to find an angle\u2014and know instantly when to pick Sine vs Cosine Rule.",
+    "folder_slug": "ep17",
+    "worksheet_rel": "emath/ep17/worksheet.pdf",
+    "solutions_rel": "emath/ep17/solutions.pdf"
   }
 ]
