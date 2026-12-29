@@ -151,5 +151,14 @@
     "folder_slug": "ep17",
     "worksheet_rel": "emath/ep17/worksheet.pdf",
     "solutions_rel": "emath/ep17/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-18",
+    "level": "Secondary 3",
+    "title": "Bearings, Angles of Elevation & Depression",
+    "learning_goal": "Measure bearings clockwise from North as 3-digit angles (045\u00b0), find reverse bearings using parallel North lines, and draw horizontal lines for elevation/depression.",
+    "folder_slug": "ep18",
+    "worksheet_rel": "emath/ep18/worksheet.pdf",
+    "solutions_rel": "emath/ep18/solutions.pdf"
   }
 ]
