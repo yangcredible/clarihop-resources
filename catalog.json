@@ -160,5 +160,14 @@
     "folder_slug": "ep18",
     "worksheet_rel": "emath/ep18/worksheet.pdf",
     "solutions_rel": "emath/ep18/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-19",
+    "level": "Secondary 3",
+    "title": "3D Trigonometry & Shortest Distance Problems",
+    "learning_goal": "Pull out clean 2D flat triangles from 3D boxes, pyramids, and flagpoles, and find the greatest angle of elevation using the shortest perpendicular distance.",
+    "folder_slug": "ep19",
+    "worksheet_rel": "emath/ep19/worksheet.pdf",
+    "solutions_rel": "emath/ep19/solutions.pdf"
   }
 ]
