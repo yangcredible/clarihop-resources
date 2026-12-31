@@ -169,5 +169,14 @@
     "folder_slug": "ep19",
     "worksheet_rel": "emath/ep19/worksheet.pdf",
     "solutions_rel": "emath/ep19/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-20",
+    "level": "Secondary 3",
+    "title": "Arc Length & Sector Area (Degrees)",
+    "learning_goal": "Treat arc length and sector area as simple fractions (\u03b8/360\u00b0) of a full circle, and remember to add two radii for the perimeter of a sector.",
+    "folder_slug": "ep20",
+    "worksheet_rel": "emath/ep20/worksheet.pdf",
+    "solutions_rel": "emath/ep20/solutions.pdf"
   }
 ]
