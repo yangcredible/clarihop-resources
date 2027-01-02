@@ -20,7 +20,7 @@
 ## O-Level Elementary Mathematics
 
 <details open>
-<summary><strong>Secondary 3</strong> — 20 episodes</summary>
+<summary><strong>Secondary 3</strong> — 21 episodes</summary>
 
 | ID | Topic | Lesson | Companion PDFs |
 | :--- | :--- | :---: | :---: |
@@ -44,6 +44,7 @@
 | <a href="https://clarihop.com/?ep=S3-18"><code>S3&#8209;18</code></a> | Bearings, Angles of Elevation & Depression | [Watch](https://youtu.be/Ly-NPVzNoXw) | [Worksheet](https://clarihop.com/emath/ep18/worksheet.pdf)&nbsp;&middot;&nbsp;[Solutions](https://clarihop.com/emath/ep18/solutions.pdf) |
 | <a href="https://clarihop.com/?ep=S3-19"><code>S3&#8209;19</code></a> | 3D Trigonometry & Shortest Distance Problems | [Watch](https://youtu.be/5pDHHqqICdw) | [Worksheet](https://clarihop.com/emath/ep19/worksheet.pdf)&nbsp;&middot;&nbsp;[Solutions](https://clarihop.com/emath/ep19/solutions.pdf) |
 | <a href="https://clarihop.com/?ep=S3-20"><code>S3&#8209;20</code></a> | Arc Length & Sector Area (Degrees) | Coming&nbsp;soon | [Worksheet](https://clarihop.com/emath/ep20/worksheet.pdf)&nbsp;&middot;&nbsp;[Solutions](https://clarihop.com/emath/ep20/solutions.pdf) |
+| <a href="https://clarihop.com/?ep=S3-21"><code>S3&#8209;21</code></a> | Radians: Converting, s = rθ, Sector & Shaded Segments | Coming&nbsp;soon | [Worksheet](https://clarihop.com/emath/ep21/worksheet.pdf)&nbsp;&middot;&nbsp;[Solutions](https://clarihop.com/emath/ep21/solutions.pdf) |
 
 </details>
 

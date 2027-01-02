@@ -178,5 +178,14 @@
     "folder_slug": "ep20",
     "worksheet_rel": "emath/ep20/worksheet.pdf",
     "solutions_rel": "emath/ep20/solutions.pdf"
+  },
+  {
+    "curriculum_id": "S3-21",
+    "level": "Secondary 3",
+    "title": "Radians: Converting, s = r\u03b8, Sector & Shaded Segments",
+    "learning_goal": "Convert smoothly between degrees and radians (\u03c0 rad = 180\u00b0), apply s = r\u03b8 and A = \u00bdr\u00b2\u03b8, and find shaded segment areas (Sector \u2212 Triangle).",
+    "folder_slug": "ep21",
+    "worksheet_rel": "emath/ep21/worksheet.pdf",
+    "solutions_rel": "emath/ep21/solutions.pdf"
   }
 ]
